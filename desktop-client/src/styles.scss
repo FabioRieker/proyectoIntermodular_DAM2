@@ -1,0 +1,65 @@
+// Estilos base de Ionic
+@import '@ionic/angular/css/core.css';
+@import '@ionic/angular/css/normalize.css';
+@import '@ionic/angular/css/structure.css';
+@import '@ionic/angular/css/typography.css';
+@import '@ionic/angular/css/padding.css';
+@import '@ionic/angular/css/flex-utils.css';
+@import '@ionic/angular/css/display.css';
+
+// Colores de la guía de estilo (docs/di/guia-estilo.md). Todos cumplen contraste 4.5:1 con blanco.
+:root {
+  --ion-color-primary: #1e3a8a;
+  --ion-color-primary-rgb: 30, 58, 138;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #1a337a;
+  --ion-color-primary-tint: #354e96;
+  --ion-text-color: #111827;
+  --ion-background-color: #f3f4f6;
+}
+
+// Etiquetas de severidad: texto blanco + nombre escrito (nunca solo color)
+.sev {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+}
+.sev-CRITICA { background: #b91c1c; }
+.sev-ALTA { background: #c2410c; }
+.sev-MEDIA { background: #a16207; }
+.sev-BAJA { background: #15803d; }
+.sev-NINGUNA { background: #4b5563; }
+
+// Tablas de datos
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+}
+.tabla th,
+.tabla td {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+}
+.tabla th { background: #e5e7eb; }
+.tabla a { color: #1e3a8a; font-weight: 600; }
+
+// Foco visible al navegar con teclado (WCAG 2.4.7)
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #1e3a8a;
+  outline-offset: 2px;
+}
+
+.error {
+  color: #b91c1c;
+  font-weight: 600;
+}
+
+// El identificador no se parte en dos líneas
+.tabla td:first-child { white-space: nowrap; }
