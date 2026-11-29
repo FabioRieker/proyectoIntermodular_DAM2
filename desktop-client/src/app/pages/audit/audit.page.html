@@ -1,0 +1,90 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start"><ion-menu-button aria-label="Open menu"></ion-menu-button></ion-buttons>
+    <ion-title>Dependency audit</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <p>Runs Trivy on the server against the audit folder and lists real public CVEs found in the dependencies.</p>
+
+  @if (auth.canEdit()) {
+    <ion-button (click)="launch()" [disabled]="current?.status === 'EN_CURSO'">Launch audit</ion-button>
+  } @else {
+    <p>Your role (VIEWER) can see the results but cannot launch audits.</p>
+  }
+
+  <p class="error" aria-live="assertive">{{ error }}</p>
+
+  @if (current; as job) {
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title><h2>Current audit</h2></ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <!-- role="status": el lector de pantalla anuncia los cambios de estado -->
+        <p role="status">
+          <strong>Status:</strong> {{ statusLabels[job.status] }}
+          @if (job.status === 'EN_CURSO') { <ion-spinner name="dots" aria-hidden="true"></ion-spinner> }
+        </p>
+        @if (job.error) { <p class="error">{{ job.error }}</p> }
+
+        @if (job.status === 'COMPLETADO') {
+          <p>
+            @for (s of summaryEntries(job); track s.key) {
+              <strong>{{ s.key }}:</strong> {{ s.value }} &nbsp;
+            }
+          </p>
+          <table class="tabla">
+            <thead>
+              <tr>
+                <th scope="col">CVE</th>
+                <th scope="col">Package</th>
+                <th scope="col">Installed</th>
+                <th scope="col">Fixed in</th>
+                <th scope="col">Severity</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (f of job.findings; track $index) {
+                <tr>
+                  <td>{{ f.id }}</td>
+                  <td>{{ f.packageName }}</td>
+                  <td>{{ f.installedVersion }}</td>
+                  <td>{{ f.fixedVersion ?? '-' }}</td>
+                  <td>{{ f.severity }}</td>
+                </tr>
+              } @empty {
+                <tr><td colspan="5">No vulnerabilities found.</td></tr>
+              }
+            </tbody>
+          </table>
+        }
+      </ion-card-content>
+    </ion-card>
+  }
+
+  <h2>Previous audits</h2>
+  <table class="tabla">
+    <thead>
+      <tr>
+        <th scope="col">Started</th>
+        <th scope="col">Requested by</th>
+        <th scope="col">Status</th>
+        <th scope="col">Findings</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (h of history; track h.id) {
+        <tr>
+          <td>{{ h.createdAt | date:'dd/MM/yyyy HH:mm' }}</td>
+          <td>{{ h.requestedBy }}</td>
+          <td>{{ statusLabels[h.status] }}</td>
+          <td>{{ h.findings ? h.findings.length : '-' }}</td>
+        </tr>
+      } @empty {
+        <tr><td colspan="4">No audits yet.</td></tr>
+      }
+    </tbody>
+  </table>
+</ion-content>

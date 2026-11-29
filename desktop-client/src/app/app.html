@@ -1,0 +1,31 @@
+<ion-app>
+  <ion-split-pane contentId="main-content" [disabled]="!auth.isLoggedIn()">
+    <ion-menu contentId="main-content" type="overlay" [disabled]="!auth.isLoggedIn()">
+      <ion-header>
+        <ion-toolbar color="primary">
+          <ion-title>VulnFollowUp</ion-title>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content>
+        <ion-list>
+          <ion-note class="ion-padding-start">{{ auth.getEmail() }} · {{ auth.getRole() }}</ion-note>
+          @for (p of pages; track p.url) {
+            <ion-menu-toggle [autoHide]="false">
+              <ion-item [routerLink]="p.url" routerLinkActive="selected" detail="false" button>
+                <ion-icon slot="start" [name]="p.icon" aria-hidden="true"></ion-icon>
+                <ion-label>{{ p.title }}</ion-label>
+              </ion-item>
+            </ion-menu-toggle>
+          }
+          <ion-menu-toggle [autoHide]="false">
+            <ion-item button detail="false" (click)="auth.logout()">
+              <ion-icon slot="start" name="log-out-outline" aria-hidden="true"></ion-icon>
+              <ion-label>Log out</ion-label>
+            </ion-item>
+          </ion-menu-toggle>
+        </ion-list>
+      </ion-content>
+    </ion-menu>
+    <ion-router-outlet id="main-content"></ion-router-outlet>
+  </ion-split-pane>
+</ion-app>
