@@ -1,54 +1,81 @@
 # VulnFollowUp
-![Curso](https://img.shields.io/badge/CFGS_2.º_DAM-Instituto_Nebrija-000000?style=for-the-badge)
+
+![Course](https://img.shields.io/badge/CFGS_2nd_DAM-Instituto_Nebrija-000000?style=for-the-badge)
 [![CI/CD Pipeline](https://github.com/FabioRieker/proyectoIntermodular_DAM2/actions/workflows/ci.yml/badge.svg)](https://github.com/FabioRieker/proyectoIntermodular_DAM2/actions)
 
-**Plataforma de gestión de activos, priorización de vulnerabilidades bajo el estándar CVSS (v3.1 / v4.0) y control de riesgo de proveedores TIC alineada con la normativa europea DORA.**
+**VulnFollowUp is a platform for financial entities to register their IT assets, assess vulnerabilities
+with the CVSS standard (v3.1 / v4.0), manage their remediation and monitor the risk of their ICT providers,
+in line with the European DORA regulation.**
 
-Desarrollada como Proyecto Intermodular de 2.º CFGS en Desarrollo de Aplicaciones Multiplataforma (DAM) en el Instituto Nebrija de Formación Profesional. El sistema proporciona trazabilidad defensiva, ejecución concurrente de auditorías de dependencias en segundo plano y acceso multiplataforma (SPA Web y Android).
-
-
----
-
-### Enfoque de Ingeniería y Arquitectura
-
-- **Seguridad y Concurrencia en Backend (PSP):** Autenticación basada en tokens JWT con hash salado de contraseñas, control de acceso basado en roles (RBAC), ejecución de tareas en segundo plano mediante `ExecutorService`, control de condiciones de carrera sobre recursos compartidos e invocación de procesos del sistema con `ProcessBuilder`.
-- **Persistencia Transaccional y Resiliencia DORA (AD + SGE):** Modelo relacional normalizado en PostgreSQL con relación N:M entre activos y vulnerabilidades, histórico de reevaluaciones CVSS, importador JSON transaccional con *rollback* automático y motor de reglas de negocio para marcar proveedores TIC en riesgo.
-- **Clientes Multiplataforma y Accesibilidad (DI + PMDM):** Arquitectura modular en Ionic + Angular cumpliendo pautas WCAG 2.1 AA, cuadro de mando analítico con exportación a PDF/CSV y aplicación Android con caché local para funcionamiento sin conexión.
+Intermodular project of the 2nd year of the Higher Vocational Training in Multiplatform Application
+Development (DAM) at Instituto Nebrija.
 
 ---
 
-### Módulos del Sistema
+## Architecture
 
-| Componente | Directorio | Descripción Técnica | Stack Principal |
+| Component | Folder | Description | Stack |
 | :--- | :--- | :--- | :--- |
-| **[Backend API REST](./backend)** | `backend/` | Servidor central con seguridad JWT, validación de vectores CVSS, control de concurrencia, gestión de proveedores DORA y ejecución de escáneres de dependencias en segundo plano. | `Java 21` `Spring Boot` `Maven` `JPA / JDBC` |
-| **[Cliente Web SPA](./desktop-client)** | `desktop-client/` | Interfaz de administración y análisis con filtros combinados, gestión del ciclo de remediación, gráficos interactivos y generación de informes. | `Ionic` `Angular` `TypeScript` |
-| **[Aplicación Móvil](./android-app)** | `android-app/` | Cliente móvil Android para consulta en movilidad, filtrado de vulnerabilidades, cambio de estado de remediación y sincronización en caché local. | `Ionic` `Capacitor` `Android SDK` |
-| **[Capa de Datos](./database)** | `database/` `data/` | Esquema relacional SQL reproducible, lotes JSON sintéticos/CVE públicos para carga transaccional y manifiestos de prueba para auditoría con Trivy/OSV. | `PostgreSQL 16` `SQL` `JSON` |
-| **[Infraestructura CI/CD](./.github/workflows)** | `.github/workflows/` | Pipeline automatizado de compilación, verificación de limpieza de repositorio y análisis estático de vulnerabilidades en dependencias. | `GitHub Actions` `Docker` `Trivy` |
+| **Backend REST API** | `backend/` | JWT security with 3 roles, CVSS validation, background dependency scanner, concurrency control | `Java 21` `Spring Boot` `Maven` `JPA` |
+| **Web client (SPA)** | `desktop-client/` | Login, vulnerabilities with combined filters, CVSS history, assets, ICT providers, audit launcher | `Ionic` `Angular` `TypeScript` |
+| **Android app** | `android-app/` | Same code as the web client packaged with Capacitor, adapted to small screens with offline cache | `Ionic` `Capacitor` |
+| **Database** | `database/` `data/` | PostgreSQL schema (Flyway migrations), JSON test data and audit target folder | `PostgreSQL 16` `JSON` |
+| **CI/CD** | `.github/workflows/` | Build, tests, repository checks and Trivy security scan on every pull request | `GitHub Actions` `Docker` `Trivy` |
 
 ---
 
+## How to run it locally
 
+**Requirements:** Docker and Node.js 20.19 or newer (Java 21 only if you run the backend from the IDE).
 
-### Estructura del Repositorio
+```bash
+# 1. Database + backend (the image already includes Trivy) -> http://localhost:8080
+docker compose --profile app up -d --build
+
+# 2. Web client -> http://localhost:4200
+cd desktop-client
+npm install
+npm start
+```
+
+To develop the backend from the IDE instead, start only the database with `docker compose up -d`
+and run `./mvnw spring-boot:run` inside `backend/`.
+
+### Test users (local environment only)
+
+| Role | Email | Permissions |
+| :--- | :--- | :--- |
+| ADMIN | `admin@vulnfollowup.local` | Everything |
+| ANALYST | `analyst@vulnfollowup.local` | Create vulnerabilities and launch audits |
+| VIEWER | `viewer@vulnfollowup.local` | Read only |
+
+---
+
+## Repository structure
 
 ```text
-vulnfollowup/
-├── .github/workflows/   # Pipeline CI/CD y escaneo de seguridad con Trivy
-├── android-app/         # Proyecto nativo/híbrido Android y generación de APK (PMDM)
-├── api/                 # Documentación del contrato HTTP/REST y ejemplos de peticiones
-├── backend/             # Servidor Java Spring Boot: API REST, concurrencia y lógica DORA (PSP + AD + SGE)
-├── data/                # Ficheros JSON de carga inicial y directorio audit-target para escáner
-├── database/            # Script comprobar.sql de pruebas del esquema; migraciones Flyway en backend/src/main/resources/db (AD)
-├── desktop-client/      # Aplicación Web SPA en Ionic + Angular (DI)
-├── docs/                # Evidencias y memorias técnicas por módulo
-│   ├── ad/              # Diagrama Entidad-Relación y pruebas transaccionales
-│   ├── di/wireframes/   # Bocetos visuales y guía de estilo accesible (WCAG 2.1 AA)
-│   ├── digitalizacion/  # Informe de transformación digital en el sector financiero y DORA
-│   ├── english/         # Glosario técnico bilingüe, Executive Summary y guiones
-│   ├── ipe/             # Actas de seguimiento semanal, planificación y Lean Canvas
-│   ├── sge/             # Diagrama BPMN de gestión de proveedores TIC
-│   └── sostenibilidad/  # Mediciones de consumo de red antes/después y relación con los ODS
-├── docker-compose.yml   # Despliegue local reproducible de PostgreSQL 16
-└── README.md            # Documentación técnica general del proyecto
+├── .github/workflows/   # CI/CD pipeline and Trivy scan
+├── android-app/         # Android project generated with Capacitor (PMDM)
+├── api/                 # REST contract documentation
+├── backend/             # Spring Boot server (PSP + AD + SGE)
+├── data/                # JSON test data and audit-target folder for the scanner
+├── database/            # SQL checks; migrations live in backend/src/main/resources/db
+├── desktop-client/      # Ionic + Angular web application (DI)
+├── docs/                # Technical documentation per module
+│   ├── ad/              # Entity-relationship diagram
+│   ├── di/              # Wireframes, style guide (WCAG 2.1 AA) and screenshots
+│   ├── digitalizacion/  # Digital transformation report (DORA)
+│   ├── english/         # Bilingual glossary, executive summary and video script
+│   ├── ipe/             # Meeting minutes, planning and business model
+│   ├── sge/             # BPMN diagram of ICT provider management
+│   └── sostenibilidad/  # Before/after measurements and SDGs
+└── docker-compose.yml   # Local PostgreSQL 16
+```
+
+## Team
+
+| Member | Area |
+| :--- | :--- |
+| Member 1 (Lead) | DevSecOps, security, concurrency and processes |
+| Member 2 | Database, CVSS logic and ICT providers |
+| Member 3 | Web and Android clients, English and business model |
