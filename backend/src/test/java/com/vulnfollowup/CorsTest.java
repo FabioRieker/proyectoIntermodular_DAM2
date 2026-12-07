@@ -25,7 +25,7 @@ class CorsTest {
     // Antes de un POST con Authorization el navegador manda un OPTIONS ("preflight") sin token
     @Test
     void preflightDesdeElFrontendSePermite() throws Exception {
-        mockMvc.perform(options("/api/ping")
+        mockMvc.perform(options("/api/assets")
                 .header(HttpHeaders.ORIGIN, FRONTEND)
                 .header(HttpHeaders.ACCESS_CONTROL_REQUEST_METHOD, "GET")
                 .header(HttpHeaders.ACCESS_CONTROL_REQUEST_HEADERS, "Authorization"))
@@ -35,7 +35,7 @@ class CorsTest {
 
     @Test
     void origenNoPermitidoSeRechaza() throws Exception {
-        mockMvc.perform(options("/api/ping")
+        mockMvc.perform(options("/api/assets")
                 .header(HttpHeaders.ORIGIN, "http://evil.example")
                 .header(HttpHeaders.ACCESS_CONTROL_REQUEST_METHOD, "GET"))
             .andExpect(status().isForbidden())
