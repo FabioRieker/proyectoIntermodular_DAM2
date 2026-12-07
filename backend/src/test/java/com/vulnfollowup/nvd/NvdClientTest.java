@@ -34,6 +34,7 @@ class NvdClientTest {
     private final AtomicReference<String> lastQuery = new AtomicReference<>();
     private final AtomicReference<String> lastApiKey = new AtomicReference<>();
     private volatile int responseCode = 200;
+    private volatile int tooManyRequests = 0; // cuántas peticiones responden 429 antes de funcionar
 
     @BeforeEach
     void setUp() throws IOException {
@@ -46,7 +47,8 @@ class NvdClientTest {
             lastApiKey.set(exchange.getRequestHeaders().getFirst("apiKey"));
             String body = query.equals("cveId=CVE-2021-23337") ? sample : EMPTY;
             byte[] bytes = body.getBytes(StandardCharsets.UTF_8);
-            exchange.sendResponseHeaders(responseCode, bytes.length);
+            int code = requests.get() <= tooManyRequests ? 429 : responseCode;
+            exchange.sendResponseHeaders(code, bytes.length);
             try (OutputStream out = exchange.getResponseBody()) {
                 out.write(bytes);
             }
@@ -93,6 +95,23 @@ class NvdClientTest {
 
         IOException e = assertThrows(IOException.class, () -> client.findCve("CVE-2021-23337"));
         assertTrue(e.getMessage().contains("503"));
+    }
+
+    @Test
+    void siLaNvdRespondeDemasiadasPeticionesSeReintentaUnaVez() throws Exception {
+        tooManyRequests = 1;
+
+        assertEquals("CVE-2021-23337", client.findCve("CVE-2021-23337").id());
+        assertEquals(2, requests.get());
+    }
+
+    @Test
+    void siSigueRespondiendo429SeLanzaExcepcion() {
+        tooManyRequests = 10;
+
+        IOException e = assertThrows(IOException.class, () -> client.findCve("CVE-2021-23337"));
+        assertTrue(e.getMessage().contains("429"));
+        assertEquals(2, requests.get());
     }
 
     @Test
