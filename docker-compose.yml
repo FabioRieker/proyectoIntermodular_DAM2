@@ -17,7 +17,8 @@ services:
       retries: 5
     restart: unless-stopped
 
-  # Backend en contenedor. Solo arranca con:  docker compose --profile app up -d --build
+  # Backend y web en contenedor. Solo arrancan con:  docker compose --profile app up -d --build
+  # Si el puerto 8080 está ocupado:  BACKEND_PORT=8090 docker compose --profile app up -d --build
   # (con "docker compose up -d" sigue arrancando solo la base de datos, para desarrollar desde el IDE)
   backend:
     build: ./backend
@@ -32,9 +33,19 @@ services:
       DB_PASSWORD: vuln_password_local
       NVD_API_KEY: ${NVD_API_KEY:-}
     ports:
-      - "8080:8080"
+      - "${BACKEND_PORT:-8080}:8080"
     volumes:
       - ./data/audit-target:/app/audit-target:ro
+
+  # Web en http://localhost:4200
+  web:
+    build: ./desktop-client
+    container_name: vulnfollowup-web
+    profiles: ["app"]
+    depends_on:
+      - backend
+    ports:
+      - "4200:80"
 
 volumes:
   postgres_data:

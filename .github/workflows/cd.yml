@@ -1,6 +1,6 @@
-name: CD - Publicar imagen del backend
+name: CD - Publicar imágenes
 
-# Se publica una imagen cada vez que se integra algo en main (versión entregable).
+# Se publican las imágenes del backend y de la web cada vez que se integra algo en main (versión entregable).
 # También se puede lanzar a mano desde la pestaña Actions.
 on:
   push:
@@ -12,9 +12,17 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  publicar-backend:
-    name: Construir, analizar y publicar imagen
+  publicar:
+    name: Construir, analizar y publicar ${{ matrix.nombre }}
     runs-on: ubuntu-latest
+    # El mismo trabajo se ejecuta dos veces, una por imagen
+    strategy:
+      matrix:
+        include:
+          - nombre: backend
+            carpeta: ./backend
+          - nombre: web
+            carpeta: ./desktop-client
     # GITHUB_TOKEN solo necesita leer el código y escribir en GitHub Packages (GHCR)
     permissions:
       contents: read
@@ -38,7 +46,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@v5
         with:
-          images: ghcr.io/${{ github.repository_owner }}/vulnfollowup-backend
+          images: ghcr.io/${{ github.repository_owner }}/vulnfollowup-${{ matrix.nombre }}
           tags: |
             type=sha
             type=raw,value=latest
@@ -47,13 +55,13 @@ jobs:
       - name: Construir imagen
         uses: docker/build-push-action@v6
         with:
-          context: ./backend
+          context: ${{ matrix.carpeta }}
           load: true
           push: false
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          cache-from: type=gha,scope=${{ matrix.nombre }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.nombre }}
 
       # Si la imagen tiene vulnerabilidades críticas con parche disponible, no se publica
       - name: Analizar imagen con Trivy
@@ -63,4 +71,4 @@ jobs:
             "${{ fromJSON(steps.meta.outputs.json).tags[0] }}"
 
       - name: Publicar imagen en GHCR
-        run: docker push --all-tags "ghcr.io/$(echo '${{ github.repository_owner }}' | tr '[:upper:]' '[:lower:]')/vulnfollowup-backend"
+        run: docker push --all-tags "ghcr.io/$(echo '${{ github.repository_owner }}' | tr '[:upper:]' '[:lower:]')/vulnfollowup-${{ matrix.nombre }}"
