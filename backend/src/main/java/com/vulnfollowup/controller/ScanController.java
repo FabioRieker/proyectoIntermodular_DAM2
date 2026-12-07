@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.vulnfollowup.scan.ScanAlreadyRunningException;
@@ -34,11 +35,12 @@ public class ScanController {
         this.scanService = scanService;
     }
 
+    // Con ?assetCode=AST-PORTAL los CVE encontrados se guardan como vulnerabilidades de ese activo.
     // 202 Accepted: el análisis se ha lanzado pero todavía no ha terminado.
     @PostMapping
     @PreAuthorize("hasAnyRole('ADMIN', 'ANALYST')")
-    public ResponseEntity<ScanJob> start(Authentication auth) {
-        ScanJob job = scanService.start(auth.getName());
+    public ResponseEntity<ScanJob> start(@RequestParam(required = false) String assetCode, Authentication auth) {
+        ScanJob job = scanService.start(auth.getName(), assetCode);
         return ResponseEntity.accepted()
             .location(URI.create("/api/scans/" + job.getId()))
             .body(job);
