@@ -44,9 +44,9 @@ class ScanServiceNvdTest {
 
     @Test
     void losHallazgosSeCompletanConLaNvdYUnFalloNoRompeElAnalisis() throws Exception {
-        service = new ScanService(List.of("sh"), FAKE_TRIVY, 10, new FakeNvdClient(), 20);
+        service = new ScanService(List.of("sh"), FAKE_TRIVY, 10, new FakeNvdClient(), 20, null);
 
-        ScanJob job = service.start("analyst@test");
+        ScanJob job = service.start("analyst@test", null);
         waitUntilFinished(job);
 
         assertEquals(ScanStatus.COMPLETADO, job.getStatus());
@@ -59,9 +59,9 @@ class ScanServiceNvdTest {
 
     @Test
     void noSeHacenMasConsultasQueElMaximo() throws Exception {
-        service = new ScanService(List.of("sh"), FAKE_TRIVY, 10, new FakeNvdClient(), 0);
+        service = new ScanService(List.of("sh"), FAKE_TRIVY, 10, new FakeNvdClient(), 0, null);
 
-        ScanJob job = service.start("analyst@test");
+        ScanJob job = service.start("analyst@test", null);
         waitUntilFinished(job);
 
         assertEquals(2, job.getFindings().size());

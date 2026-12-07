@@ -26,6 +26,7 @@ public class NvdClient {
 
     private static final long WINDOW_MILLIS = 30_000;
     private static final int MAX_REFERENCES = 5;
+    private static final int TOO_MANY_REQUESTS = 429;
 
     private final String baseUrl;
     private final String apiKey;
@@ -68,15 +69,12 @@ public class NvdClient {
             return cached;
         }
 
-        rateLimiter.acquire();
-
-        HttpRequest.Builder request = HttpRequest.newBuilder(URI.create(baseUrl + "?cveId=" + cveId))
-            .timeout(Duration.ofSeconds(20))
-            .GET();
-        if (!apiKey.isBlank()) {
-            request.header("apiKey", apiKey);
+        HttpResponse<String> response = request(cveId);
+        if (response.statusCode() == TOO_MANY_REQUESTS) {
+            // Sin API key el límite se puede superar aunque contemos bien: se espera y se prueba una vez más
+            rateLimiter.waitFullWindow();
+            response = request(cveId);
         }
-        HttpResponse<String> response = http.send(request.build(), HttpResponse.BodyHandlers.ofString());
         if (response.statusCode() != 200) {
             throw new IOException("La NVD respondió con código " + response.statusCode());
         }
@@ -86,6 +84,18 @@ public class NvdClient {
             cache.put(cveId, cve);
         }
         return cve;
+    }
+
+    private HttpResponse<String> request(String cveId) throws IOException, InterruptedException {
+        rateLimiter.acquire();
+
+        HttpRequest.Builder request = HttpRequest.newBuilder(URI.create(baseUrl + "?cveId=" + cveId))
+            .timeout(Duration.ofSeconds(20))
+            .GET();
+        if (!apiKey.isBlank()) {
+            request.header("apiKey", apiKey);
+        }
+        return http.send(request.build(), HttpResponse.BodyHandlers.ofString());
     }
 
     private NvdCve parse(String body) {

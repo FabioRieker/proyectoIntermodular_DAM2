@@ -24,9 +24,9 @@ class ScanServiceTest {
 
     @Test
     void analisisCorrectoTerminaCompletado() throws Exception {
-        service = new ScanService(List.of("sh"), FAKE_TRIVY, 10, null, 0);
+        service = new ScanService(List.of("sh"), FAKE_TRIVY, 10, null, 0, null);
 
-        ScanJob job = service.start("analyst@test");
+        ScanJob job = service.start("analyst@test", null);
         waitUntilFinished(job);
 
         assertEquals(ScanStatus.COMPLETADO, job.getStatus());
@@ -37,9 +37,9 @@ class ScanServiceTest {
 
     @Test
     void analisisConErrorTerminaFallido() throws Exception {
-        service = new ScanService(List.of("sh", "-c", "exit 2"), "x", 10, null, 0);
+        service = new ScanService(List.of("sh", "-c", "exit 2"), "x", 10, null, 0, null);
 
-        ScanJob job = service.start("analyst@test");
+        ScanJob job = service.start("analyst@test", null);
         waitUntilFinished(job);
 
         assertEquals(ScanStatus.FALLIDO, job.getStatus());
@@ -49,21 +49,21 @@ class ScanServiceTest {
     @Test
     void noSePuedenLanzarDosAnalisisALaVez() throws Exception {
         // El falso escáner tarda 1 segundo para que el primero siga en curso.
-        service = new ScanService(List.of("sh", "-c", "sleep 1; sh " + FAKE_TRIVY), "x", 10, null, 0);
+        service = new ScanService(List.of("sh", "-c", "sleep 1; sh " + FAKE_TRIVY), "x", 10, null, 0, null);
 
-        ScanJob first = service.start("a");
-        assertThrows(ScanAlreadyRunningException.class, () -> service.start("b"));
+        ScanJob first = service.start("a", null);
+        assertThrows(ScanAlreadyRunningException.class, () -> service.start("b", null));
 
         // Cuando termina el primero ya se puede lanzar otro.
         waitUntilFinished(first);
-        ScanJob second = service.start("b");
+        ScanJob second = service.start("b", null);
         waitUntilFinished(second);
         assertEquals(ScanStatus.COMPLETADO, second.getStatus());
     }
 
     @Test
     void conVariosHilosALaVezSoloSeAceptaUno() throws Exception {
-        service = new ScanService(List.of("sh", "-c", "sleep 1; sh " + FAKE_TRIVY), "x", 10, null, 0);
+        service = new ScanService(List.of("sh", "-c", "sleep 1; sh " + FAKE_TRIVY), "x", 10, null, 0, null);
         AtomicInteger accepted = new AtomicInteger();
         AtomicInteger rejected = new AtomicInteger();
 
@@ -71,7 +71,7 @@ class ScanServiceTest {
         for (int i = 0; i < 10; i++) {
             Thread t = new Thread(() -> {
                 try {
-                    service.start("user");
+                    service.start("user", null);
                     accepted.incrementAndGet();
                 } catch (ScanAlreadyRunningException e) {
                     rejected.incrementAndGet();

@@ -1,0 +1,11 @@
+{
+  "name": "portal-antiguo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dependencias antiguas a propósito para probar el escáner. No instalar ni usar.",
+  "dependencies": {
+    "lodash": "4.17.15",
+    "minimist": "1.2.0",
+    "moment": "2.29.1"
+  }
+}

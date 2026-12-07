@@ -17,6 +17,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import com.vulnfollowup.nvd.NvdClient;
+import com.vulnfollowup.service.ScanImportService;
 
 import jakarta.annotation.PreDestroy;
 
@@ -32,6 +33,7 @@ public class ScanService {
     private final TrivyReportParser parser = new TrivyReportParser();
     private final NvdClient nvdClient;
     private final int maxNvdLookups;
+    private final ScanImportService importService;
 
     // Un solo hilo: los análisis no se ejecutan en paralelo sobre el mismo directorio.
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
@@ -44,19 +46,25 @@ public class ScanService {
                        @Value("${scanner.target}") String target,
                        @Value("${scanner.timeout-seconds}") long timeoutSeconds,
                        NvdClient nvdClient,
-                       @Value("${nvd.max-lookups}") int maxNvdLookups) {
+                       @Value("${nvd.max-lookups}") int maxNvdLookups,
+                       ScanImportService importService) {
         this.runner = new TrivyRunner(command, target, timeoutSeconds);
         this.nvdClient = nvdClient;
         this.maxNvdLookups = maxNvdLookups;
+        this.importService = importService;
     }
 
-    public ScanJob start(String requestedBy) {
+    // Si assetCode no es null, los CVE encontrados se guardan enlazados con ese activo
+    public ScanJob start(String requestedBy, String assetCode) {
+        if (assetCode != null) {
+            importService.checkAsset(assetCode);
+        }
         // compareAndSet comprueba y cambia el valor en un solo paso. Con un if normal,
         // dos peticiones a la vez podrían ver "false" y arrancar las dos.
         if (!scanRunning.compareAndSet(false, true)) {
             throw new ScanAlreadyRunningException();
         }
-        ScanJob job = new ScanJob(requestedBy);
+        ScanJob job = new ScanJob(requestedBy, assetCode);
         jobs.put(job.getId(), job);
         executor.submit(() -> runScan(job));
         return job;
@@ -73,19 +81,41 @@ public class ScanService {
     }
 
     private void runScan(ScanJob job) {
+        log.info("Análisis {} empezado", job.getId());
         try {
             String report = runner.run();
             List<Finding> findings = addNvdData(parser.parse(report));
-            job.complete(parser.countBySeverity(findings), findings);
+            int saved = saveFindings(job, findings);
+            job.complete(parser.countBySeverity(findings), findings, saved);
+            log.info("Análisis {} completado: {} hallazgos, {} guardados", job.getId(), findings.size(), saved);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             job.fail("Análisis interrumpido");
         } catch (Exception e) {
+            log.error("Análisis {} fallido: {}", job.getId(), e.getMessage());
             job.fail(e.getMessage());
         } finally {
             // Se libera siempre, aunque falle, para poder lanzar otro análisis.
             scanRunning.set(false);
         }
+    }
+
+    private int saveFindings(ScanJob job, List<Finding> findings) {
+        if (job.getAssetCode() == null) {
+            return 0;
+        }
+        int saved = 0;
+        for (Finding finding : findings) {
+            try {
+                if (importService.save(finding, job.getAssetCode(), job.getRequestedBy())) {
+                    saved++;
+                }
+            } catch (RuntimeException e) {
+                // Un hallazgo que no se puede guardar no estropea el resto
+                log.warn("No se pudo guardar {}: {}", finding.id(), e.getMessage());
+            }
+        }
+        return saved;
     }
 
     /**

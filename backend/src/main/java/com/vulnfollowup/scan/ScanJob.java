@@ -14,19 +14,24 @@ public class ScanJob {
 
     private final UUID id = UUID.randomUUID();
     private final String requestedBy;
+    private final String assetCode;
     private final Instant createdAt = Instant.now();
 
     private ScanStatus status = ScanStatus.EN_CURSO;
     private Instant finishedAt;
     private Map<String, Integer> summary;
     private List<Finding> findings;
+    private int saved;
     private String error;
 
-    public ScanJob(String requestedBy) {
+    // assetCode es null si los hallazgos no se guardan en la base de datos
+    public ScanJob(String requestedBy, String assetCode) {
         this.requestedBy = requestedBy;
+        this.assetCode = assetCode;
     }
 
-    public synchronized void complete(Map<String, Integer> summary, List<Finding> findings) {
+    public synchronized void complete(Map<String, Integer> summary, List<Finding> findings, int saved) {
+        this.saved = saved;
         this.summary = summary;
         this.findings = List.copyOf(findings);
         this.status = ScanStatus.COMPLETADO;
@@ -47,6 +52,10 @@ public class ScanJob {
         return requestedBy;
     }
 
+    public String getAssetCode() {
+        return assetCode;
+    }
+
     public Instant getCreatedAt() {
         return createdAt;
     }
@@ -65,6 +74,11 @@ public class ScanJob {
 
     public synchronized List<Finding> getFindings() {
         return findings;
+    }
+
+    // Vulnerabilidades creadas o enlazadas con el activo
+    public synchronized int getSaved() {
+        return saved;
     }
 
     public synchronized String getError() {
