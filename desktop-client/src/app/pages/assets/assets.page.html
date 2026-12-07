@@ -1,0 +1,44 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start"><ion-menu-button aria-label="Open menu"></ion-menu-button></ion-buttons>
+    <ion-title>Assets</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-searchbar placeholder="Search by code or name" aria-label="Search assets" (ionInput)="search($event)"></ion-searchbar>
+  <p class="error" aria-live="assertive">{{ error }}</p>
+
+  @if (loading) {
+    <ion-spinner name="crescent" aria-label="Loading"></ion-spinner>
+  } @else {
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th scope="col">Code</th>
+          <th scope="col">Name</th>
+          <th scope="col">Type</th>
+          <th scope="col">Environment</th>
+          <th scope="col">Owner</th>
+          <th scope="col">ICT provider</th>
+          <th scope="col">Active</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (a of filtered; track a.code) {
+          <tr>
+            <td>{{ a.code }}</td>
+            <td>{{ a.name }}</td>
+            <td>{{ a.type }}</td>
+            <td>{{ a.environment }}</td>
+            <td>{{ a.ownerEmail }}</td>
+            <td>{{ a.providerCode ?? '-' }}</td>
+            <td>{{ a.active ? 'Yes' : 'No' }}</td>
+          </tr>
+        } @empty {
+          <tr><td colspan="7">No assets found.</td></tr>
+        }
+      </tbody>
+    </table>
+  }
+</ion-content>
