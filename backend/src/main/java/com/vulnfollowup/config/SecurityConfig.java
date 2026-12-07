@@ -52,7 +52,7 @@ public class SecurityConfig {
                 .authenticationEntryPoint(jwtAuthenticationEntryPoint)
                 .accessDeniedHandler(jwtAccessDeniedHandler))
             .authorizeHttpRequests(a -> a
-                .requestMatchers("/api/health", "/api/auth/login", "/error").permitAll()
+                .requestMatchers("/", "/api/health", "/api/auth/login", "/error").permitAll()
                 .anyRequest().authenticated())
             .addFilterBefore(new JwtAuthenticationFilter(jwtService), UsernamePasswordAuthenticationFilter.class);
         return http.build();
