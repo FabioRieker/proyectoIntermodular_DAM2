@@ -4,7 +4,7 @@
 [![CI/CD Pipeline](https://github.com/FabioRieker/proyectoIntermodular_DAM2/actions/workflows/ci.yml/badge.svg)](https://github.com/FabioRieker/proyectoIntermodular_DAM2/actions)
 
 **VulnFollowUp is a platform for financial entities to register their IT assets, assess vulnerabilities
-with the CVSS standard (v3.1 / v4.0), manage their remediation and monitor the risk of their ICT providers,
+with the CVSS standard (v3.1), manage their remediation and monitor the risk of their ICT providers,
 in line with the European DORA regulation.**
 
 Intermodular project of the 2nd year of the Higher Vocational Training in Multiplatform Application
@@ -16,38 +16,143 @@ Development (DAM) at Instituto Nebrija.
 
 | Component | Folder | Description | Stack |
 | :--- | :--- | :--- | :--- |
-| **Backend REST API** | `backend/` | JWT security with 3 roles, CVSS validation, background dependency scanner, concurrency control | `Java 21` `Spring Boot` `Maven` `JPA` |
+| **Backend REST API** | `backend/` | JWT security with 3 roles, CVSS validation, remediation workflow, background dependency scanner and reports, concurrency control | `Java 21` `Spring Boot` `Maven` `JPA` |
 | **Web client (SPA)** | `desktop-client/` | Login, vulnerabilities with combined filters, CVSS history, assets, ICT providers, audit launcher | `Ionic` `Angular` `TypeScript` |
-| **Android app** | `android-app/` | Same code as the web client packaged with Capacitor, adapted to small screens with offline cache | `Ionic` `Capacitor` |
+| **Android app** | `android-app/` | In progress: same code as the web client, packaged with Capacitor | `Ionic` `Capacitor` |
 | **Database** | `database/` `data/` | PostgreSQL schema (Flyway migrations), JSON test data and audit target folder | `PostgreSQL 16` `JSON` |
-| **CI/CD** | `.github/workflows/` | Build, tests, repository checks and Trivy security scan on every pull request | `GitHub Actions` `Docker` `Trivy` |
+| **CI/CD** | `.github/workflows/` | Build, tests and Trivy scan on every pull request; Docker images published from `main` | `GitHub Actions` `Docker` `Trivy` |
 
 ---
 
 ## How to run it locally
 
-**Requirements:** Docker and Node.js 20.19 or newer (Java 21 only if you run the backend from the IDE).
+**Requirements:** Docker. You only need Java 21 and Node.js 20.19 or newer for development.
 
 ```bash
-# 1. Database + backend (the image already includes Trivy) -> http://localhost:8080
+# 1. Start the database, the backend and the web client
 docker compose --profile app up -d --build
 
-# 2. Web client -> http://localhost:4200
+# 2. Load the sample data (only the first time)
+sh api/cargar-datos.sh http://localhost:4200
+```
+
+Open <http://localhost:4200> and log in with one of the test users.
+
+If port 8080 is already in use, choose another one for the backend:
+`BACKEND_PORT=8090 docker compose --profile app up -d --build`
+
+The scanner works without an API key, but it is faster with one. You can set it in the `NVD_API_KEY`
+environment variable before starting the containers.
+
+### Development
+
+Stop the containers first (`docker compose --profile app down`), because they use the same ports.
+
+```bash
+# Database
+docker compose up -d
+
+# Backend -> http://localhost:8080
+cd backend
+./mvnw spring-boot:run
+
+# Web client, in another terminal -> http://localhost:4200
 cd desktop-client
 npm install
 npm start
 ```
 
-To develop the backend from the IDE instead, start only the database with `docker compose up -d`
-and run `./mvnw spring-boot:run` inside `backend/`.
+### Configuration
+
+All the credentials are read from environment variables. The repository only contains development
+values, never real ones. Copy the template and change the values:
+
+```bash
+cp .env.example .env
+```
+
+`docker compose` reads `.env` automatically. To use it when you start the backend from the terminal:
+
+```bash
+set -a; . ../.env; set +a      # inside backend/
+```
+
+### HTTPS (SSL)
+
+The API runs over HTTPS with the `ssl` Spring profile and a self-signed certificate created with
+`keytool` (included in the JDK). The certificate is not stored in the repository.
+
+```bash
+cd backend
+
+# 1. Create the certificate (backend/certs/vulnfollowup.p12, valid for 365 days)
+SSL_KEYSTORE_PASSWORD=your_password sh generar-certificado.sh
+
+# 2. Start the backend with HTTPS -> https://localhost:8443
+SPRING_PROFILES_ACTIVE=ssl SSL_KEYSTORE_PASSWORD=your_password ./mvnw spring-boot:run
+
+# 3. Check it (-k accepts the self-signed certificate)
+curl -k https://localhost:8443/api/health
+```
+
+The browser and Postman will warn that the certificate is self-signed: this is expected in a local
+environment. Inside `docker compose` the backend keeps HTTP, because only the web container (nginx)
+talks to it through the internal Docker network.
+
+---
+
+## Tests
+
+### Unit and integration tests (JUnit)
+
+The tests use their own empty database, so the sample data you load for the demo does not get in the
+way. With the database container running (`docker compose up -d`), create it once:
+
+```bash
+docker exec vulnfollowup-db createdb -U vuln_admin vulnfollowup_test
+```
+
+Then run the tests against it (Flyway creates the tables on the first run):
+
+```bash
+cd backend
+DB_URL=jdbc:postgresql://localhost:5432/vulnfollowup_test ./mvnw test
+```
+
+### Postman collection
+
+`backend/tests/` contains the collection and the environment. They test the login with the three
+roles, the JSON import (valid file and rollback of a file with errors), registering and filtering
+assets and vulnerabilities, new CVSS assessments, the remediation workflow, and requests that must be
+rejected (no token, wrong role, invalid data).
+
+1. Start the backend with HTTPS (see above).
+2. In Postman, import `vulnfollowup.postman_collection.json` and `vulnfollowup.postman_environment.json`
+   and select the environment *VulnFollowUp local (HTTPS)*.
+3. Turn off *SSL certificate verification* in the Postman settings (self-signed certificate).
+4. Run the whole collection in order. Folder 2 loads the sample data from `data/`, so set the
+   working directory to the root of the repository.
+
+From the terminal, at the root of the repository (Postman CLI or Newman):
+
+```bash
+postman collection run backend/tests/vulnfollowup.postman_collection.json \
+  -e backend/tests/vulnfollowup.postman_environment.json --working-dir . -k
+
+newman run backend/tests/vulnfollowup.postman_collection.json \
+  -e backend/tests/vulnfollowup.postman_environment.json --working-dir . -k
+```
+
+The collection can be run more than once: if the sample data is already loaded, the import requests
+check that the duplicates are rejected.
 
 ### Test users (local environment only)
 
-| Role | Email | Permissions |
-| :--- | :--- | :--- |
-| ADMIN | `admin@vulnfollowup.local` | Everything |
-| ANALYST | `analyst@vulnfollowup.local` | Create vulnerabilities and launch audits |
-| VIEWER | `viewer@vulnfollowup.local` | Read only |
+| Role | Email | Password | Permissions |
+| :--- | :--- | :--- | :--- |
+| ADMIN | `admin@vulnfollowup.local` | `AdminSec2026!` | Everything |
+| ANALYST | `analyst@vulnfollowup.local` | `AnalystSec2026!` | Manage vulnerabilities, launch audits and create reports |
+| VIEWER | `viewer@vulnfollowup.local` | `ViewerSec2026!` | Read only |
 
 ---
 
@@ -56,8 +161,10 @@ and run `./mvnw spring-boot:run` inside `backend/`.
 ```text
 ├── .github/workflows/   # CI/CD pipeline and Trivy scan
 ├── android-app/         # Android project generated with Capacitor (PMDM)
-├── api/                 # REST contract documentation
+├── api/                 # REST API documentation and sample data script
 ├── backend/             # Spring Boot server (PSP + AD + SGE)
+│   ├── generar-certificado.sh  # Self-signed SSL certificate for local HTTPS
+│   └── tests/           # Postman collection and environment
 ├── data/                # JSON test data and audit-target folder for the scanner
 ├── database/            # SQL checks; migrations live in backend/src/main/resources/db
 ├── desktop-client/      # Ionic + Angular web application (DI)
@@ -67,15 +174,26 @@ and run `./mvnw spring-boot:run` inside `backend/`.
 │   ├── digitalizacion/  # Digital transformation report (DORA)
 │   ├── english/         # Bilingual glossary, executive summary and video script
 │   ├── ipe/             # Meeting minutes, planning and business model
+│   ├── casos-uso/       # Use cases with their flow diagrams
+│   ├── memoria/         # Technology stack and versions for the project report
+│   ├── psp/             # Concurrency, processes, security (SSL/RBAC) and threat model
 │   ├── sge/             # BPMN diagram of ICT provider management
-│   └── sostenibilidad/  # Before/after measurements and SDGs
-└── docker-compose.yml   # Local PostgreSQL 16
+│   ├── sostenibilidad/  # Before/after measurements and SDGs
+│   └── ui/              # Static export of the Figma wireframes (PDF/PNG)
+├── .env.example         # Configuration template (copy it to .env)
+└── docker-compose.yml   # PostgreSQL 16, backend and web client
 ```
+
+## UI/UX Design & Prototypes
+
+- **Figma (read-only):** _link pending_
+- **Offline copy:** [`docs/ui/`](docs/ui/) contains a static export of the wireframes (PDF and PNG), so
+  they can be checked without a Figma account or an internet connection.
 
 ## Team
 
 | Member | Area |
 | :--- | :--- |
-| Member 1 (Lead) | DevSecOps, security, concurrency and processes |
-| Member 2 | Database, CVSS logic and ICT providers |
-| Member 3 | Web and Android clients, English and business model |
+| Fabio Rieker (Lead) | DevSecOps, security, concurrency and processes |
+| Ricardo Crespo | Database, CVSS logic and ICT providers |
+| Guillermo Torres | Web and Android clients, English and business model |
