@@ -8,6 +8,7 @@ import {
 } from '@ionic/angular/standalone';
 import { ApiService } from '../../core/api.service';
 import { AuthService } from '../../core/auth.service';
+import { NetworkService } from '../../core/network.service';
 import { ScanJob } from '../../core/models';
 
 @Component({
@@ -21,6 +22,7 @@ import { ScanJob } from '../../core/models';
 export class AuditPage implements OnInit, OnDestroy {
   private api = inject(ApiService);
   auth = inject(AuthService);
+  network = inject(NetworkService);
 
   current: ScanJob | null = null;
   history: ScanJob[] = [];

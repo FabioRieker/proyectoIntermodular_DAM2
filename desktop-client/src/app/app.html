@@ -26,6 +26,15 @@
         </ion-list>
       </ion-content>
     </ion-menu>
-    <ion-router-outlet id="main-content"></ion-router-outlet>
+    <div class="ion-page" id="main-content">
+      <!-- Aviso de modo sin conexión: role="status" para que lo lea el lector de pantalla -->
+      @if (auth.isLoggedIn() && network.showOfflineBanner()) {
+        <div class="offline-banner" role="status">
+          <ion-icon name="cloud-offline-outline" aria-hidden="true"></ion-icon>
+          Offline: showing the last saved data. Changes are disabled until the connection is back.
+        </div>
+      }
+      <ion-router-outlet></ion-router-outlet>
+    </div>
   </ion-split-pane>
 </ion-app>
