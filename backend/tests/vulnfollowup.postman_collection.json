@@ -1,13 +1,13 @@
 {
   "info": {
     "name": "VulnFollowUp",
-    "description": "Antes de ejecutarla: backend arrancado y datos cargados con api/cargar-datos.sh",
+    "description": "Ejecutar con el entorno vulnfollowup.postman_environment.json y el backend arrancado por HTTPS. La carpeta 0 carga el catálogo y las 20 vulnerabilidades de data/, así que hay que ejecutarla desde la raíz del repositorio (Postman CLI: --working-dir .). El certificado es autofirmado: desactivar la verificación SSL (-k).",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
     {
       "key": "baseUrl",
-      "value": "http://localhost:8080"
+      "value": "https://localhost:8443"
     },
     {
       "key": "adminToken",
@@ -31,6 +31,14 @@
     },
     {
       "key": "reportId",
+      "value": ""
+    },
+    {
+      "key": "assetCode",
+      "value": ""
+    },
+    {
+      "key": "providerCode",
       "value": ""
     }
   ],
@@ -194,7 +202,219 @@
       ]
     },
     {
-      "name": "2. Consultas",
+      "name": "2. Importación JSON",
+      "item": [
+        {
+          "name": "Cargar catálogo (proveedores y activos)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/catalog/import",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "providers",
+                  "type": "file",
+                  "src": "data/providers.json"
+                },
+                {
+                  "key": "assets",
+                  "type": "file",
+                  "src": "data/assets.json"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// 200 la primera vez; 400 con \"Código duplicado\" si el catálogo ya estaba cargado",
+                  "pm.test(\"catálogo cargado o ya existente\", () => {",
+                  "    if (pm.response.code === 400) {",
+                  "        pm.expect(pm.response.json().message).to.include(\"duplicado\");",
+                  "    } else {",
+                  "        pm.response.to.have.status(200);",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Fichero con errores: rollback completo",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/vulnerabilities/import",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analystToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "data/vulnerabilities-invalid.json"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"código 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"el mensaje indica el registro con error\", () => pm.expect(pm.response.json().message).to.include(\"registro\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "El primer registro del fichero no se guardó",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/vulnerabilities/VFU-IMP-ROLLBACK-1",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{viewerToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Si el rollback funciona, ni siquiera el registro correcto queda en la base de datos",
+                  "pm.test(\"código 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Importar 20 vulnerabilidades",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/vulnerabilities/import",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analystToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "data/vulnerabilities.json"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// 200 con imported = 20 la primera vez; 400 por clave duplicada si ya estaban importadas",
+                  "pm.test(\"importadas o ya existentes\", () => {",
+                  "    if (pm.response.code === 400) {",
+                  "        pm.expect(pm.response.json().message).to.include(\"already exists\");",
+                  "    } else {",
+                  "        pm.response.to.have.status(200);",
+                  "        pm.expect(pm.response.json().imported).to.eql(20);",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "VIEWER no puede importar",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/vulnerabilities/import",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{viewerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "data/vulnerabilities.json"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"código 403\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3. Consultas",
       "item": [
         {
           "name": "Activos",
@@ -316,7 +536,387 @@
       ]
     },
     {
-      "name": "3. Vulnerabilidades y remediación",
+      "name": "4. Activos y proveedores",
+      "item": [
+        {
+          "name": "Alta de activo (ANALYST)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/assets",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analystToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"{{assetCode}}\", \"name\": \"Servidor de copias\", \"type\": \"SERVIDOR\", \"environment\": \"PRODUCCION\", \"providerCode\": \"PRV-NUBE\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"assetCode\", \"PM-ACT-\" + Date.now());"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"código 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"propietario = usuario del token\", () => pm.expect(pm.response.json().ownerEmail).to.eql(\"analyst@vulnfollowup.local\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Activo repetido",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/assets",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analystToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"{{assetCode}}\", \"name\": \"Servidor de copias\", \"type\": \"SERVIDOR\", \"environment\": \"PRODUCCION\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"código 409\", () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Activo sin campos obligatorios",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/assets",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analystToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"PM-INCOMPLETO\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"código 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "VIEWER no puede dar de alta activos",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/assets",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{viewerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"PM-VIEWER\", \"name\": \"No\", \"type\": \"API\", \"environment\": \"PRUEBAS\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"código 403\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Filtrar activos por tipo y entorno",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/assets?type=SERVIDOR&environment=PRODUCCION",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{viewerToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"código 200\", () => pm.response.to.have.status(200));",
+                  "const codes = pm.response.json().map(a => a.code);",
+                  "pm.test(\"aparece el activo creado\", () => pm.expect(codes).to.include(pm.collectionVariables.get(\"assetCode\")));",
+                  "pm.test(\"todos son del tipo pedido\", () => pm.response.json().forEach(a => pm.expect(a.type).to.eql(\"SERVIDOR\")));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ANALYST no puede crear proveedores",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/providers",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analystToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"PM-PRV\", \"name\": \"No\", \"service\": \"Hosting\", \"criticality\": \"ALTA\", \"contractRef\": \"C-1\", \"reviewDate\": \"2027-06-30\", \"contact\": \"a@b.example\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"código 403\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Alta de proveedor (ADMIN)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/providers",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"{{providerCode}}\", \"name\": \"Proveedor de correo\", \"service\": \"Correo electrónico\", \"criticality\": \"MEDIA\", \"contractRef\": \"C-2026-07\", \"reviewDate\": \"2027-06-30\", \"contact\": \"soporte@correo.example\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"providerCode\", \"PM-PRV-\" + Date.now());"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"código 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Criticidad no válida",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/providers",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"PM-MAL\", \"name\": \"X\", \"service\": \"X\", \"criticality\": \"ENORME\", \"contractRef\": \"C-1\", \"reviewDate\": \"2027-06-30\", \"contact\": \"a@b.example\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"código 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Baja de proveedor (ADMIN)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/providers/{{providerCode}}",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"código 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "No se borra un proveedor con activos",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/providers/PRV-NUBE",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"código 409\", () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5. Vulnerabilidades y remediación",
       "item": [
         {
           "name": "Alta de vulnerabilidad",
@@ -362,6 +962,123 @@
                 "exec": [
                   "// Un identificador distinto en cada ejecución",
                   "pm.collectionVariables.set(\"identifier\", \"POSTMAN-\" + Date.now());"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Nueva valoración CVSS",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/vulnerabilities/{{identifier}}/assessments",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analystToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"cvssVersion\": \"3.1\", \"cvssVector\": \"CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:U/C:L/I:L/A:N\", \"baseScore\": 3.7}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"código 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"la nueva valoración va primero\", () => pm.expect(pm.response.json().assessments[0].severity).to.eql(\"BAJA\"));",
+                  "pm.test(\"se conserva el historial\", () => pm.expect(pm.response.json().assessments.length).to.be.above(1));",
+                  "pm.collectionVariables.set(\"version\", pm.response.json().version);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Valoración con nota que no coincide",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/vulnerabilities/{{identifier}}/assessments",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analystToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"cvssVersion\": \"3.1\", \"cvssVector\": \"CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:U/C:L/I:L/A:N\", \"baseScore\": 9.0}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"código 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "VIEWER no puede valorar",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/vulnerabilities/{{identifier}}/assessments",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{viewerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"cvssVersion\": \"3.1\", \"cvssVector\": \"CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:U/C:L/I:L/A:N\", \"baseScore\": 3.7}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"código 403\", () => pm.response.to.have.status(403));"
                 ]
               }
             }
@@ -659,7 +1376,7 @@
       ]
     },
     {
-      "name": "4. Informe y escáner",
+      "name": "6. Informe y escáner",
       "item": [
         {
           "name": "Generar informe",
