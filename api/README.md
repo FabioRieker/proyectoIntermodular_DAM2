@@ -1,8 +1,8 @@
 # VulnFollowUp REST API
 
-Base URL: `http://localhost:8080`. All bodies are JSON (UTF-8), except the two file imports.
+Base URL: `https://localhost:8443` with the `ssl` profile (or `http://localhost:8080` without it). All bodies are JSON (UTF-8), except the two file imports.
 
-- `vulnfollowup.postman_collection.json`: Postman collection with automatic tests.
+- Postman collection and environment with automatic tests: `backend/tests/` (see the main README).
 - `cargar-datos.sh`: loads the sample data from `data/`. Run it once with the backend started: `sh api/cargar-datos.sh`
 
 ## Authentication
@@ -28,13 +28,17 @@ Test users (local environment only): `admin@vulnfollowup.local` / `AdminSec2026!
 | POST `/api/auth/login` | Get a token | Public |
 | GET `/api/vulnerabilities` | List with filters and pages | All |
 | GET `/api/vulnerabilities/{identifier}` | Detail with the CVSS history | All |
+| POST `/api/vulnerabilities/{identifier}/assessments` | New CVSS assessment (keeps the history) | ADMIN, ANALYST |
 | POST `/api/vulnerabilities` | Register a vulnerability | ADMIN, ANALYST |
 | POST `/api/vulnerabilities/import` | Import a JSON file (field `file`) | ADMIN, ANALYST |
 | PATCH `/api/vulnerabilities/{identifier}/status` | Change status, assignee, due date, evidence | ADMIN, ANALYST |
 | GET `/api/vulnerabilities/{identifier}/events` | Remediation history | All |
 | GET `/api/users/assignees` | Users who can be responsible for a case | ADMIN, ANALYST |
 | GET `/api/dashboard/summary` | Totals by severity and status | All |
-| GET `/api/assets`, GET `/api/providers` | Assets and ICT providers | All |
+| GET `/api/assets` | Assets, with optional filters `type`, `environment`, `active`, `providerCode` | All |
+| POST `/api/assets` | Register an asset | ADMIN, ANALYST |
+| GET `/api/providers` | ICT providers | All |
+| POST `/api/providers`, DELETE `/api/providers/{code}` | Register or delete a provider (409 if it has assets) | ADMIN |
 | POST `/api/catalog/import` | Load providers and assets (fields `providers`, `assets`) | ADMIN |
 | POST `/api/scans` | Start a dependency scan in the background | ADMIN, ANALYST |
 | GET `/api/scans`, GET `/api/scans/{id}` | Scan status and findings | All |
