@@ -62,7 +62,82 @@ npm install
 npm start
 ```
 
-To run the backend tests, use `./mvnw test` inside `backend/` with the database running and empty.
+### Configuration
+
+All the credentials are read from environment variables. The repository only contains development
+values, never real ones. Copy the template and change the values:
+
+```bash
+cp .env.example .env
+```
+
+`docker compose` reads `.env` automatically. To use it when you start the backend from the terminal:
+
+```bash
+set -a; . ../.env; set +a      # inside backend/
+```
+
+### HTTPS (SSL)
+
+The API runs over HTTPS with the `ssl` Spring profile and a self-signed certificate created with
+`keytool` (included in the JDK). The certificate is not stored in the repository.
+
+```bash
+cd backend
+
+# 1. Create the certificate (backend/certs/vulnfollowup.p12, valid for 365 days)
+SSL_KEYSTORE_PASSWORD=your_password sh generar-certificado.sh
+
+# 2. Start the backend with HTTPS -> https://localhost:8443
+SPRING_PROFILES_ACTIVE=ssl SSL_KEYSTORE_PASSWORD=your_password ./mvnw spring-boot:run
+
+# 3. Check it (-k accepts the self-signed certificate)
+curl -k https://localhost:8443/api/health
+```
+
+The browser and Postman will warn that the certificate is self-signed: this is expected in a local
+environment. Inside `docker compose` the backend keeps HTTP, because only the web container (nginx)
+talks to it through the internal Docker network.
+
+---
+
+## Tests
+
+### Unit and integration tests (JUnit)
+
+With the database running (`docker compose up -d`):
+
+```bash
+cd backend
+./mvnw test
+```
+
+### Postman collection
+
+`backend/tests/` contains the collection and the environment. They test the login with the three
+roles, the JSON import (valid file and rollback of a file with errors), registering and filtering
+assets and vulnerabilities, new CVSS assessments, the remediation workflow, and requests that must be
+rejected (no token, wrong role, invalid data).
+
+1. Start the backend with HTTPS (see above).
+2. In Postman, import `vulnfollowup.postman_collection.json` and `vulnfollowup.postman_environment.json`
+   and select the environment *VulnFollowUp local (HTTPS)*.
+3. Turn off *SSL certificate verification* in the Postman settings (self-signed certificate).
+4. Run the whole collection in order. Folder 2 loads the sample data from `data/`, so set the
+   working directory to the root of the repository.
+
+From the terminal, at the root of the repository (Postman CLI or Newman):
+
+```bash
+postman collection run backend/tests/vulnfollowup.postman_collection.json \
+  -e backend/tests/vulnfollowup.postman_environment.json --working-dir . -k
+
+newman run backend/tests/vulnfollowup.postman_collection.json \
+  -e backend/tests/vulnfollowup.postman_environment.json --working-dir . -k
+```
+
+The collection can be run more than once: if the sample data is already loaded, the import requests
+check that the duplicates are rejected.
 
 ### Test users (local environment only)
 
@@ -79,8 +154,10 @@ To run the backend tests, use `./mvnw test` inside `backend/` with the database 
 ```text
 ├── .github/workflows/   # CI/CD pipeline and Trivy scan
 ├── android-app/         # Android project generated with Capacitor (PMDM)
-├── api/                 # API documentation, Postman collection and sample data script
+├── api/                 # REST API documentation and sample data script
 ├── backend/             # Spring Boot server (PSP + AD + SGE)
+│   ├── generar-certificado.sh  # Self-signed SSL certificate for local HTTPS
+│   └── tests/           # Postman collection and environment
 ├── data/                # JSON test data and audit-target folder for the scanner
 ├── database/            # SQL checks; migrations live in backend/src/main/resources/db
 ├── desktop-client/      # Ionic + Angular web application (DI)
@@ -92,6 +169,7 @@ To run the backend tests, use `./mvnw test` inside `backend/` with the database 
 │   ├── ipe/             # Meeting minutes, planning and business model
 │   ├── sge/             # BPMN diagram of ICT provider management
 │   └── sostenibilidad/  # Before/after measurements and SDGs
+├── .env.example         # Configuration template (copy it to .env)
 └── docker-compose.yml   # PostgreSQL 16, backend and web client
 ```
 
