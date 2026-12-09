@@ -105,11 +105,18 @@ talks to it through the internal Docker network.
 
 ### Unit and integration tests (JUnit)
 
-With the database running (`docker compose up -d`):
+The tests use their own empty database, so the sample data you load for the demo does not get in the
+way. With the database container running (`docker compose up -d`), create it once:
+
+```bash
+docker exec vulnfollowup-db createdb -U vuln_admin vulnfollowup_test
+```
+
+Then run the tests against it (Flyway creates the tables on the first run):
 
 ```bash
 cd backend
-./mvnw test
+DB_URL=jdbc:postgresql://localhost:5432/vulnfollowup_test ./mvnw test
 ```
 
 ### Postman collection
@@ -167,11 +174,21 @@ check that the duplicates are rejected.
 │   ├── digitalizacion/  # Digital transformation report (DORA)
 │   ├── english/         # Bilingual glossary, executive summary and video script
 │   ├── ipe/             # Meeting minutes, planning and business model
+│   ├── casos-uso/       # Use cases with their flow diagrams
+│   ├── memoria/         # Technology stack and versions for the project report
+│   ├── psp/             # Concurrency, processes, security (SSL/RBAC) and threat model
 │   ├── sge/             # BPMN diagram of ICT provider management
-│   └── sostenibilidad/  # Before/after measurements and SDGs
+│   ├── sostenibilidad/  # Before/after measurements and SDGs
+│   └── ui/              # Static export of the Figma wireframes (PDF/PNG)
 ├── .env.example         # Configuration template (copy it to .env)
 └── docker-compose.yml   # PostgreSQL 16, backend and web client
 ```
+
+## UI/UX Design & Prototypes
+
+- **Figma (read-only):** _link pending_
+- **Offline copy:** [`docs/ui/`](docs/ui/) contains a static export of the wireframes (PDF and PNG), so
+  they can be checked without a Figma account or an internet connection.
 
 ## Team
 
