@@ -1,0 +1,11 @@
+# Perfil "ssl": la API funciona por HTTPS en el puerto 8443.
+# Arrancar con:  SPRING_PROFILES_ACTIVE=ssl ./mvnw spring-boot:run
+# Antes hay que generar el certificado con generar-certificado.sh (no se sube al repositorio).
+server:
+  port: ${SSL_PORT:8443}
+  ssl:
+    enabled: true
+    key-store: ${SSL_KEYSTORE:file:certs/vulnfollowup.p12}
+    key-store-type: PKCS12
+    key-store-password: ${SSL_KEYSTORE_PASSWORD}
+    key-alias: vulnfollowup

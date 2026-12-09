@@ -28,3 +28,7 @@ Thumbs.db
 !**/gradle/wrapper/gradle-wrapper.jar
 !.mvn/wrapper/maven-wrapper.jar
 !**/.mvn/wrapper/maven-wrapper.jar
+
+# Certificados SSL generados en local
+certs/
+*.p12
