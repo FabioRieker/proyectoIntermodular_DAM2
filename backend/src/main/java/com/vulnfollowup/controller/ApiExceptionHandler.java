@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import com.vulnfollowup.security.SecurityErrorResponse;
+import com.vulnfollowup.service.DuplicateException;
 import com.vulnfollowup.service.NotFoundException;
 
 import jakarta.servlet.http.HttpServletRequest;
@@ -31,6 +32,12 @@ public class ApiExceptionHandler {
     @ExceptionHandler(NotFoundException.class)
     public ResponseEntity<Map<String, Object>> notFound(NotFoundException e, HttpServletRequest request) {
         return error(HttpStatus.NOT_FOUND, e.getMessage(), request);
+    }
+
+    // Código repetido o proveedor con activos asociados
+    @ExceptionHandler(DuplicateException.class)
+    public ResponseEntity<Map<String, Object>> duplicate(DuplicateException e, HttpServletRequest request) {
+        return error(HttpStatus.CONFLICT, e.getMessage(), request);
     }
 
     // Fallos de @Valid en el cuerpo de la petición
