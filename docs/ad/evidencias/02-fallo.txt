@@ -1,0 +1,4 @@
+Lote inválido original · POST /api/vulnerabilities/import · data/vulnerabilities-invalid.json
+HTTP 400
+{"status": 400, "error": "Bad Request", "message": "Error en el registro 2 (VFU-IMP-ROLLBACK-2): Activos inexistentes: ACTIVO-INEXISTENTE", "path": "/api/vulnerabilities/import"}
+Avance de la secuencia de casos durante esta solicitud: 1

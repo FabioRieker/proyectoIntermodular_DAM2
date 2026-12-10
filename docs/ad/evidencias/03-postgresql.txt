@@ -1,0 +1,11 @@
+ casos_demo 
+------------
+         20
+(1 row)
+
+     identifier     | casos | enlaces | valoraciones 
+--------------------+-------+---------+--------------
+ VFU-IMP-ROLLBACK-1 |     0 |       0 |            0
+ VFU-IMP-ROLLBACK-2 |     0 |       0 |            0
+(2 rows)
+
