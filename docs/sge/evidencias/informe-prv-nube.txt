@@ -1,0 +1,26 @@
+GET /api/providers/PRV-NUBE/report · cuenta VIEWER · 2026-12-10 23:03 CET
+HTTP 200
+Vista filtrada con jq: providerCode, atRisk, número de casos pendientes y la ficha VFU-IMP-0001.
+Respuesta completa sin filtrar: informe-prv-nube-respuesta.json
+
+{
+  "providerCode": "PRV-NUBE",
+  "atRisk": true,
+  "pendientes": 12,
+  "pending": [
+    {
+      "identifier": "VFU-IMP-0001",
+      "title": "Discrepancia documentada en controles de acceso · proceso de conciliación",
+      "status": "ABIERTA",
+      "dueDate": null,
+      "assessment": {
+        "id": 1,
+        "cvssVersion": "3.1",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "assessedAt": "2026-12-10T22:02:37.462034Z",
+        "baseScore": 9.8,
+        "severity": "CRITICA"
+      }
+    }
+  ]
+}
