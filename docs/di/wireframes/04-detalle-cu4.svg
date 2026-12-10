@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="820" viewBox="0 0 1600 820">
+<rect width="1600" height="820" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1280" height="820" rx="0" fill="#FFFFFF" stroke="#777777" stroke-width="2"/>
+<rect x="0" y="0" width="280" height="820" rx="0" fill="#F4F4F4" stroke="#9A9A9A" stroke-width="1.5"/>
+<rect x="0" y="0" width="280" height="60" rx="0" fill="#777777" stroke="none" stroke-width="1.5"/>
+<text xml:space="preserve" x="20" y="38" font-family="Arial, 'Liberation Sans', sans-serif" font-size="20" font-weight="bold" fill="#FFFFFF" text-anchor="start">VulnFollowUp</text>
+<text xml:space="preserve" x="20" y="84" font-family="Arial, 'Liberation Sans', sans-serif" font-size="12" font-weight="normal" fill="#666666" text-anchor="start">admin@vulnfollowup.local · ADMIN</text>
+<rect x="22" y="116" width="16" height="16" rx="3" fill="#BDBDBD" stroke="none" stroke-width="1.5"/>
+<text xml:space="preserve" x="52" y="130" font-family="Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="normal" fill="#333333" text-anchor="start">Dashboard</text>
+<rect x="8" y="152" width="264" height="40" rx="4" fill="#D6D6D6" stroke="none" stroke-width="1.5"/>
+<rect x="22" y="164" width="16" height="16" rx="3" fill="#BDBDBD" stroke="none" stroke-width="1.5"/>
+<text xml:space="preserve" x="52" y="178" font-family="Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="bold" fill="#333333" text-anchor="start">Vulnerabilities</text>
+<rect x="22" y="212" width="16" height="16" rx="3" fill="#BDBDBD" stroke="none" stroke-width="1.5"/>
+<text xml:space="preserve" x="52" y="226" font-family="Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="normal" fill="#333333" text-anchor="start">Assets</text>
+<rect x="22" y="260" width="16" height="16" rx="3" fill="#BDBDBD" stroke="none" stroke-width="1.5"/>
+<text xml:space="preserve" x="52" y="274" font-family="Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="normal" fill="#333333" text-anchor="start">ICT providers</text>
+<rect x="22" y="308" width="16" height="16" rx="3" fill="#BDBDBD" stroke="none" stroke-width="1.5"/>
+<text xml:space="preserve" x="52" y="322" font-family="Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="normal" fill="#333333" text-anchor="start">Audit</text>
+<rect x="22" y="356" width="16" height="16" rx="3" fill="#BDBDBD" stroke="none" stroke-width="1.5"/>
+<text xml:space="preserve" x="52" y="370" font-family="Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="normal" fill="#333333" text-anchor="start">Log out</text>
+<rect x="280" y="0" width="1000" height="60" rx="0" fill="#777777" stroke="none" stroke-width="1.5"/>
+<text xml:space="preserve" x="310" y="38" font-family="Arial, 'Liberation Sans', sans-serif" font-size="20" font-weight="bold" fill="#FFFFFF" text-anchor="start">←  BACK   ·   Vulnerability detail</text>
+<rect x="304" y="80" width="952" height="210" rx="4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.5"/>
+<text xml:space="preserve" x="324" y="108" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="normal" fill="#666666" text-anchor="start">CVE-0000-00000 · detected on 00/00/0000</text>
+<text xml:space="preserve" x="324" y="145" font-family="Arial, 'Liberation Sans', sans-serif" font-size="24" font-weight="bold" fill="#333333" text-anchor="start">Vulnerability title</text>
+<text xml:space="preserve" x="324" y="180" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="bold" fill="#333333" text-anchor="start">Status:</text>
+<rect x="440" y="171" width="160" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<text xml:space="preserve" x="324" y="202" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="bold" fill="#333333" text-anchor="start">Assignee:</text>
+<rect x="440" y="193" width="200" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<text xml:space="preserve" x="324" y="224" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="bold" fill="#333333" text-anchor="start">Due date:</text>
+<rect x="440" y="215" width="240" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<text xml:space="preserve" x="324" y="246" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="bold" fill="#333333" text-anchor="start">Description:</text>
+<rect x="440" y="237" width="280" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<text xml:space="preserve" x="324" y="268" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="bold" fill="#333333" text-anchor="start">Affected assets:</text>
+<rect x="440" y="259" width="320" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<rect x="304" y="304" width="952" height="400" rx="4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.5"/>
+<text xml:space="preserve" x="324" y="340" font-family="Arial, 'Liberation Sans', sans-serif" font-size="20" font-weight="normal" fill="#333333" text-anchor="start">Change status</text>
+<rect x="324" y="360" width="912" height="44" rx="4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.5"/>
+<rect x="334" y="352" width="80" height="14" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text xml:space="preserve" x="339" y="363" font-family="Arial, 'Liberation Sans', sans-serif" font-size="11" font-weight="normal" fill="#666666" text-anchor="start">New status</text>
+<text xml:space="preserve" x="338" y="387.0" font-family="Arial, 'Liberation Sans', sans-serif" font-size="14" font-weight="normal" fill="#777777" text-anchor="start">Pending remediation</text>
+<text xml:space="preserve" x="1214" y="387.0" font-family="Arial, 'Liberation Sans', sans-serif" font-size="14" font-weight="normal" fill="#333333" text-anchor="middle">▾</text>
+<rect x="324" y="418" width="912" height="44" rx="4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.5"/>
+<rect x="334" y="410" width="66" height="14" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text xml:space="preserve" x="339" y="421" font-family="Arial, 'Liberation Sans', sans-serif" font-size="11" font-weight="normal" fill="#666666" text-anchor="start">Assignee</text>
+<text xml:space="preserve" x="338" y="445.0" font-family="Arial, 'Liberation Sans', sans-serif" font-size="14" font-weight="normal" fill="#777777" text-anchor="start">analyst@vulnfollowup.local</text>
+<text xml:space="preserve" x="1214" y="445.0" font-family="Arial, 'Liberation Sans', sans-serif" font-size="14" font-weight="normal" fill="#333333" text-anchor="middle">▾</text>
+<rect x="324" y="476" width="912" height="44" rx="4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.5"/>
+<rect x="334" y="468" width="66" height="14" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text xml:space="preserve" x="339" y="479" font-family="Arial, 'Liberation Sans', sans-serif" font-size="11" font-weight="normal" fill="#666666" text-anchor="start">Due date</text>
+<text xml:space="preserve" x="338" y="503.0" font-family="Arial, 'Liberation Sans', sans-serif" font-size="14" font-weight="normal" fill="#777777" text-anchor="start">dd/mm/yyyy</text>
+<rect x="324" y="534" width="912" height="44" rx="4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.5"/>
+<rect x="334" y="526" width="59" height="14" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text xml:space="preserve" x="339" y="537" font-family="Arial, 'Liberation Sans', sans-serif" font-size="11" font-weight="normal" fill="#666666" text-anchor="start">Comment</text>
+<rect x="324" y="592" width="912" height="44" rx="4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.5"/>
+<rect x="334" y="584" width="66" height="14" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text xml:space="preserve" x="339" y="595" font-family="Arial, 'Liberation Sans', sans-serif" font-size="11" font-weight="normal" fill="#666666" text-anchor="start">Evidence</text>
+<text xml:space="preserve" x="338" y="619.0" font-family="Arial, 'Liberation Sans', sans-serif" font-size="14" font-weight="normal" fill="#777777" text-anchor="start">Patch, ticket or link that proves the fix</text>
+<rect x="324" y="650" width="912" height="40" rx="4" fill="#555555" stroke="#555555" stroke-width="1.5"/>
+<text xml:space="preserve" x="780.0" y="675.0" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">SAVE CHANGES</text>
+<rect x="304" y="716" width="952" height="90" rx="4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.5"/>
+<text xml:space="preserve" x="324" y="746" font-family="Arial, 'Liberation Sans', sans-serif" font-size="16" font-weight="bold" fill="#333333" text-anchor="start">Remediation history</text>
+<rect x="324" y="762" width="500" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<rect x="324" y="782" width="420" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<circle cx="296" cy="88" r="11" fill="#2B6CB0"/>
+<text xml:space="preserve" x="296" y="92" font-family="Arial, 'Liberation Sans', sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">1</text>
+<circle cx="296" cy="312" r="11" fill="#2B6CB0"/>
+<text xml:space="preserve" x="296" y="316" font-family="Arial, 'Liberation Sans', sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">2</text>
+<circle cx="296" cy="368" r="11" fill="#2B6CB0"/>
+<text xml:space="preserve" x="296" y="372" font-family="Arial, 'Liberation Sans', sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">3</text>
+<circle cx="296" cy="600" r="11" fill="#2B6CB0"/>
+<text xml:space="preserve" x="296" y="604" font-family="Arial, 'Liberation Sans', sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">4</text>
+<circle cx="296" cy="658" r="11" fill="#2B6CB0"/>
+<text xml:space="preserve" x="296" y="662" font-family="Arial, 'Liberation Sans', sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">5</text>
+<circle cx="296" cy="724" r="11" fill="#2B6CB0"/>
+<text xml:space="preserve" x="296" y="728" font-family="Arial, 'Liberation Sans', sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">6</text>
+<text xml:space="preserve" x="1300" y="40" font-family="Arial, 'Liberation Sans', sans-serif" font-size="16" font-weight="bold" fill="#333333" text-anchor="start">04 · Detalle y cambio de estado (CU4)</text>
+<text xml:space="preserve" x="1300" y="62" font-family="Arial, 'Liberation Sans', sans-serif" font-size="12" font-weight="normal" fill="#777777" text-anchor="start">Wireframe · baja fidelidad</text>
+<circle cx="1311" cy="96" r="11" fill="#2B6CB0"/>
+<text xml:space="preserve" x="1311" y="100" font-family="Arial, 'Liberation Sans', sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">1</text>
+<text xml:space="preserve" x="1332" y="100" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="normal" fill="#333333" text-anchor="start">GET /api/vulnerabilities/{id}</text>
+<circle cx="1311" cy="136" r="11" fill="#2B6CB0"/>
+<text xml:space="preserve" x="1311" y="140" font-family="Arial, 'Liberation Sans', sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">2</text>
+<text xml:space="preserve" x="1332" y="140" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="normal" fill="#333333" text-anchor="start">Solo ADMIN y ANALYST,</text>
+<text xml:space="preserve" x="1332" y="158" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="normal" fill="#333333" text-anchor="start">con conexión y si no está</text>
+<text xml:space="preserve" x="1332" y="176" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="normal" fill="#333333" text-anchor="start">CLOSED</text>
+<circle cx="1311" cy="212" r="11" fill="#2B6CB0"/>
+<text xml:space="preserve" x="1311" y="216" font-family="Arial, 'Liberation Sans', sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">3</text>
+<text xml:space="preserve" x="1332" y="216" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="normal" fill="#333333" text-anchor="start">Solo transiciones permitidas</text>
+<text xml:space="preserve" x="1332" y="234" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="normal" fill="#333333" text-anchor="start">(OPEN → PENDING → RESOLVED</text>
+<text xml:space="preserve" x="1332" y="252" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="normal" fill="#333333" text-anchor="start">→ CLOSED)</text>
+<circle cx="1311" cy="288" r="11" fill="#2B6CB0"/>
+<text xml:space="preserve" x="1311" y="292" font-family="Arial, 'Liberation Sans', sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">4</text>
+<text xml:space="preserve" x="1332" y="292" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="normal" fill="#333333" text-anchor="start">Evidencia obligatoria</text>
+<text xml:space="preserve" x="1332" y="310" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="normal" fill="#333333" text-anchor="start">para RESOLVED</text>
+<circle cx="1311" cy="346" r="11" fill="#2B6CB0"/>
+<text xml:space="preserve" x="1311" y="350" font-family="Arial, 'Liberation Sans', sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">5</text>
+<text xml:space="preserve" x="1332" y="350" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="normal" fill="#333333" text-anchor="start">PATCH .../status con la versión</text>
+<text xml:space="preserve" x="1332" y="368" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="normal" fill="#333333" text-anchor="start">Si hay conflicto: 409, aviso</text>
+<text xml:space="preserve" x="1332" y="386" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="normal" fill="#333333" text-anchor="start">y recarga</text>
+<circle cx="1311" cy="422" r="11" fill="#2B6CB0"/>
+<text xml:space="preserve" x="1311" y="426" font-family="Arial, 'Liberation Sans', sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">6</text>
+<text xml:space="preserve" x="1332" y="426" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="normal" fill="#333333" text-anchor="start">Historial: GET .../events</text>
+</svg>

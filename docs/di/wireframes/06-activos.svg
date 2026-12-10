@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="820" viewBox="0 0 1600 820">
+<rect width="1600" height="820" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1280" height="820" rx="0" fill="#FFFFFF" stroke="#777777" stroke-width="2"/>
+<rect x="0" y="0" width="280" height="820" rx="0" fill="#F4F4F4" stroke="#9A9A9A" stroke-width="1.5"/>
+<rect x="0" y="0" width="280" height="60" rx="0" fill="#777777" stroke="none" stroke-width="1.5"/>
+<text xml:space="preserve" x="20" y="38" font-family="Arial, 'Liberation Sans', sans-serif" font-size="20" font-weight="bold" fill="#FFFFFF" text-anchor="start">VulnFollowUp</text>
+<text xml:space="preserve" x="20" y="84" font-family="Arial, 'Liberation Sans', sans-serif" font-size="12" font-weight="normal" fill="#666666" text-anchor="start">admin@vulnfollowup.local · ADMIN</text>
+<rect x="22" y="116" width="16" height="16" rx="3" fill="#BDBDBD" stroke="none" stroke-width="1.5"/>
+<text xml:space="preserve" x="52" y="130" font-family="Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="normal" fill="#333333" text-anchor="start">Dashboard</text>
+<rect x="22" y="164" width="16" height="16" rx="3" fill="#BDBDBD" stroke="none" stroke-width="1.5"/>
+<text xml:space="preserve" x="52" y="178" font-family="Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="normal" fill="#333333" text-anchor="start">Vulnerabilities</text>
+<rect x="8" y="200" width="264" height="40" rx="4" fill="#D6D6D6" stroke="none" stroke-width="1.5"/>
+<rect x="22" y="212" width="16" height="16" rx="3" fill="#BDBDBD" stroke="none" stroke-width="1.5"/>
+<text xml:space="preserve" x="52" y="226" font-family="Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="bold" fill="#333333" text-anchor="start">Assets</text>
+<rect x="22" y="260" width="16" height="16" rx="3" fill="#BDBDBD" stroke="none" stroke-width="1.5"/>
+<text xml:space="preserve" x="52" y="274" font-family="Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="normal" fill="#333333" text-anchor="start">ICT providers</text>
+<rect x="22" y="308" width="16" height="16" rx="3" fill="#BDBDBD" stroke="none" stroke-width="1.5"/>
+<text xml:space="preserve" x="52" y="322" font-family="Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="normal" fill="#333333" text-anchor="start">Audit</text>
+<rect x="22" y="356" width="16" height="16" rx="3" fill="#BDBDBD" stroke="none" stroke-width="1.5"/>
+<text xml:space="preserve" x="52" y="370" font-family="Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="normal" fill="#333333" text-anchor="start">Log out</text>
+<rect x="280" y="0" width="1000" height="60" rx="0" fill="#777777" stroke="none" stroke-width="1.5"/>
+<text xml:space="preserve" x="310" y="38" font-family="Arial, 'Liberation Sans', sans-serif" font-size="20" font-weight="bold" fill="#FFFFFF" text-anchor="start">Assets</text>
+<text xml:space="preserve" x="1255" y="37" font-family="Arial, 'Liberation Sans', sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF" text-anchor="end">+ NEW</text>
+<rect x="304" y="80" width="952" height="314" rx="4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.5"/>
+<text xml:space="preserve" x="324" y="112" font-family="Arial, 'Liberation Sans', sans-serif" font-size="18" font-weight="bold" fill="#333333" text-anchor="start">New asset</text>
+<rect x="324" y="132" width="450" height="44" rx="4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.5"/>
+<rect x="334" y="124" width="52" height="14" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text xml:space="preserve" x="339" y="135" font-family="Arial, 'Liberation Sans', sans-serif" font-size="11" font-weight="normal" fill="#666666" text-anchor="start">Code *</text>
+<text xml:space="preserve" x="338" y="159.0" font-family="Arial, 'Liberation Sans', sans-serif" font-size="14" font-weight="normal" fill="#777777" text-anchor="start">AST-CRM</text>
+<rect x="786" y="132" width="450" height="44" rx="4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.5"/>
+<rect x="796" y="124" width="52" height="14" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text xml:space="preserve" x="801" y="135" font-family="Arial, 'Liberation Sans', sans-serif" font-size="11" font-weight="normal" fill="#666666" text-anchor="start">Name *</text>
+<rect x="324" y="196" width="450" height="44" rx="4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.5"/>
+<rect x="334" y="188" width="52" height="14" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text xml:space="preserve" x="339" y="199" font-family="Arial, 'Liberation Sans', sans-serif" font-size="11" font-weight="normal" fill="#666666" text-anchor="start">Type *</text>
+<text xml:space="preserve" x="338" y="223.0" font-family="Arial, 'Liberation Sans', sans-serif" font-size="14" font-weight="normal" fill="#777777" text-anchor="start">APLICACION_WEB</text>
+<text xml:space="preserve" x="752" y="223.0" font-family="Arial, 'Liberation Sans', sans-serif" font-size="14" font-weight="normal" fill="#333333" text-anchor="middle">▾</text>
+<rect x="786" y="196" width="450" height="44" rx="4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.5"/>
+<rect x="796" y="188" width="101" height="14" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text xml:space="preserve" x="801" y="199" font-family="Arial, 'Liberation Sans', sans-serif" font-size="11" font-weight="normal" fill="#666666" text-anchor="start">Environment *</text>
+<text xml:space="preserve" x="800" y="223.0" font-family="Arial, 'Liberation Sans', sans-serif" font-size="14" font-weight="normal" fill="#777777" text-anchor="start">PRODUCCION</text>
+<text xml:space="preserve" x="1214" y="223.0" font-family="Arial, 'Liberation Sans', sans-serif" font-size="14" font-weight="normal" fill="#333333" text-anchor="middle">▾</text>
+<rect x="324" y="260" width="450" height="44" rx="4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.5"/>
+<rect x="334" y="252" width="94" height="14" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text xml:space="preserve" x="339" y="263" font-family="Arial, 'Liberation Sans', sans-serif" font-size="11" font-weight="normal" fill="#666666" text-anchor="start">ICT provider</text>
+<text xml:space="preserve" x="338" y="287.0" font-family="Arial, 'Liberation Sans', sans-serif" font-size="14" font-weight="normal" fill="#777777" text-anchor="start">None (internal asset)</text>
+<text xml:space="preserve" x="752" y="287.0" font-family="Arial, 'Liberation Sans', sans-serif" font-size="14" font-weight="normal" fill="#333333" text-anchor="middle">▾</text>
+<rect x="786" y="260" width="450" height="44" rx="4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.5"/>
+<rect x="796" y="252" width="185" height="14" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text xml:space="preserve" x="801" y="263" font-family="Arial, 'Liberation Sans', sans-serif" font-size="11" font-weight="normal" fill="#666666" text-anchor="start">Owner email (empty = you)</text>
+<rect x="324" y="330" width="160" height="40" rx="4" fill="#555555" stroke="#555555" stroke-width="1.5"/>
+<text xml:space="preserve" x="404.0" y="355.0" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">SAVE</text>
+<rect x="496" y="330" width="160" height="40" rx="4" fill="#FFFFFF" stroke="#555555" stroke-width="1.5"/>
+<text xml:space="preserve" x="576.0" y="355.0" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="bold" fill="#555555" text-anchor="middle">CANCEL</text>
+<rect x="304" y="410" width="952" height="40" rx="4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.5"/>
+<text xml:space="preserve" x="324" y="436" font-family="Arial, 'Liberation Sans', sans-serif" font-size="14" font-weight="normal" fill="#999999" text-anchor="start">Search by code or name</text>
+<rect x="304" y="466" width="952" height="40" rx="0" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<text xml:space="preserve" x="316" y="491" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="bold" fill="#333333" text-anchor="start">Code</text>
+<text xml:space="preserve" x="442.93333333333334" y="491" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="bold" fill="#333333" text-anchor="start">Name</text>
+<text xml:space="preserve" x="633.3333333333334" y="491" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="bold" fill="#333333" text-anchor="start">Type</text>
+<text xml:space="preserve" x="760.2666666666667" y="491" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="bold" fill="#333333" text-anchor="start">Environment</text>
+<text xml:space="preserve" x="887.2" y="491" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="bold" fill="#333333" text-anchor="start">Owner</text>
+<text xml:space="preserve" x="1077.6000000000001" y="491" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="bold" fill="#333333" text-anchor="start">ICT provider</text>
+<text xml:space="preserve" x="1204.5333333333335" y="491" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="bold" fill="#333333" text-anchor="start">Active</text>
+<line x1="304" y1="546" x2="1256" y2="546" stroke="#DDDDDD" stroke-width="1"/>
+<rect x="316" y="521" width="60" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<rect x="442.93333333333334" y="521" width="150" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<rect x="633.3333333333334" y="521" width="80" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<rect x="760.2666666666667" y="521" width="80" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<rect x="887.2" y="521" width="140" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<rect x="1077.6000000000001" y="521" width="60" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<rect x="1204.5333333333335" y="521" width="25" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<line x1="304" y1="586" x2="1256" y2="586" stroke="#DDDDDD" stroke-width="1"/>
+<rect x="316" y="561" width="60" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<rect x="442.93333333333334" y="561" width="150" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<rect x="633.3333333333334" y="561" width="80" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<rect x="760.2666666666667" y="561" width="80" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<rect x="887.2" y="561" width="140" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<rect x="1077.6000000000001" y="561" width="60" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<rect x="1204.5333333333335" y="561" width="25" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<line x1="304" y1="626" x2="1256" y2="626" stroke="#DDDDDD" stroke-width="1"/>
+<rect x="316" y="601" width="60" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<rect x="442.93333333333334" y="601" width="150" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<rect x="633.3333333333334" y="601" width="80" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<rect x="760.2666666666667" y="601" width="80" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<rect x="887.2" y="601" width="140" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<rect x="1077.6000000000001" y="601" width="60" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<rect x="1204.5333333333335" y="601" width="25" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<line x1="304" y1="666" x2="1256" y2="666" stroke="#DDDDDD" stroke-width="1"/>
+<rect x="316" y="641" width="60" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<rect x="442.93333333333334" y="641" width="150" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<rect x="633.3333333333334" y="641" width="80" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<rect x="760.2666666666667" y="641" width="80" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<rect x="887.2" y="641" width="140" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<rect x="1077.6000000000001" y="641" width="60" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<rect x="1204.5333333333335" y="641" width="25" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<line x1="304" y1="706" x2="1256" y2="706" stroke="#DDDDDD" stroke-width="1"/>
+<rect x="316" y="681" width="60" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<rect x="442.93333333333334" y="681" width="150" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<rect x="633.3333333333334" y="681" width="80" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<rect x="760.2666666666667" y="681" width="80" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<rect x="887.2" y="681" width="140" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<rect x="1077.6000000000001" y="681" width="60" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<rect x="1204.5333333333335" y="681" width="25" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<line x1="304" y1="746" x2="1256" y2="746" stroke="#DDDDDD" stroke-width="1"/>
+<rect x="316" y="721" width="60" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<rect x="442.93333333333334" y="721" width="150" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<rect x="633.3333333333334" y="721" width="80" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<rect x="760.2666666666667" y="721" width="80" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<rect x="887.2" y="721" width="140" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<rect x="1077.6000000000001" y="721" width="60" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<rect x="1204.5333333333335" y="721" width="25" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<line x1="304" y1="786" x2="1256" y2="786" stroke="#DDDDDD" stroke-width="1"/>
+<rect x="316" y="761" width="60" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<rect x="442.93333333333334" y="761" width="150" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<rect x="633.3333333333334" y="761" width="80" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<rect x="760.2666666666667" y="761" width="80" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<rect x="887.2" y="761" width="140" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<rect x="1077.6000000000001" y="761" width="60" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<rect x="1204.5333333333335" y="761" width="25" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<circle cx="1180" cy="30" r="11" fill="#2B6CB0"/>
+<text xml:space="preserve" x="1180" y="34" font-family="Arial, 'Liberation Sans', sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">1</text>
+<circle cx="296" cy="140" r="11" fill="#2B6CB0"/>
+<text xml:space="preserve" x="296" y="144" font-family="Arial, 'Liberation Sans', sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">2</text>
+<circle cx="296" cy="474" r="11" fill="#2B6CB0"/>
+<text xml:space="preserve" x="296" y="478" font-family="Arial, 'Liberation Sans', sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">3</text>
+<text xml:space="preserve" x="1300" y="40" font-family="Arial, 'Liberation Sans', sans-serif" font-size="16" font-weight="bold" fill="#333333" text-anchor="start">06 · Activos y alta de activo (CU2)</text>
+<text xml:space="preserve" x="1300" y="62" font-family="Arial, 'Liberation Sans', sans-serif" font-size="12" font-weight="normal" fill="#777777" text-anchor="start">Wireframe · baja fidelidad</text>
+<circle cx="1311" cy="96" r="11" fill="#2B6CB0"/>
+<text xml:space="preserve" x="1311" y="100" font-family="Arial, 'Liberation Sans', sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">1</text>
+<text xml:space="preserve" x="1332" y="100" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="normal" fill="#333333" text-anchor="start">Abre el formulario</text>
+<text xml:space="preserve" x="1332" y="118" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="normal" fill="#333333" text-anchor="start">(solo ADMIN y ANALYST)</text>
+<circle cx="1311" cy="154" r="11" fill="#2B6CB0"/>
+<text xml:space="preserve" x="1311" y="158" font-family="Arial, 'Liberation Sans', sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">2</text>
+<text xml:space="preserve" x="1332" y="158" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="normal" fill="#333333" text-anchor="start">POST /api/assets</text>
+<circle cx="1311" cy="194" r="11" fill="#2B6CB0"/>
+<text xml:space="preserve" x="1311" y="198" font-family="Arial, 'Liberation Sans', sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">3</text>
+<text xml:space="preserve" x="1332" y="198" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="normal" fill="#333333" text-anchor="start">GET /api/assets</text>
+<text xml:space="preserve" x="1332" y="216" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="normal" fill="#333333" text-anchor="start">con buscador</text>
+</svg>
