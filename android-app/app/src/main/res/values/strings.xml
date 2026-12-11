@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">VulnFollowUp</string>
+    <string name="title_activity_main">VulnFollowUp</string>
+    <string name="package_name">com.vulnfollowup.app</string>
+    <string name="custom_url_scheme">com.vulnfollowup.app</string>
+</resources>
