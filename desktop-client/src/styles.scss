@@ -63,3 +63,104 @@ button:focus-visible {
 
 // El identificador no se parte en dos líneas
 .tabla td:first-child { white-space: nowrap; }
+
+// ---------- Mensajes ----------
+.success {
+  color: #15803d;
+  font-weight: 600;
+}
+.hint {
+  color: #4b5563;
+  font-size: 14px;
+  margin: 0 8px;
+}
+
+// ---------- Aviso de modo sin conexión ----------
+.offline-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: #fef3c7;
+  color: #78350f; // contraste 8.2:1 sobre el amarillo claro
+  font-weight: 600;
+  font-size: 14px;
+}
+#main-content {
+  display: flex;
+  flex-direction: column;
+}
+#main-content > ion-router-outlet {
+  position: relative;
+  flex: 1;
+}
+
+// ---------- Dashboard ----------
+.kpi {
+  background: #ffffff;
+  border-radius: 8px;
+  margin: 6px;
+  padding: 14px;
+  text-align: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+.kpi-value {
+  display: block;
+  font-size: 32px;
+  font-weight: 700;
+  color: #1e3a8a;
+}
+.kpi-label {
+  font-size: 14px;
+  color: #4b5563;
+  text-transform: uppercase;
+}
+.kpi-alert .kpi-value { color: #b91c1c; }
+.chart-box {
+  position: relative;
+  height: 260px;
+}
+.export-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 8px 6px;
+}
+
+// ---------- Filtros plegables (solo en el móvil) ----------
+.filters-toggle { display: none; }
+
+// ---------- Móvil: las tablas se convierten en tarjetas ----------
+// Cada celda muestra su título (data-label), así no hace falta repetir el HTML de cada pantalla
+@media (max-width: 768px) {
+  .filters-toggle { display: block; }
+  .filters:not(.open) { display: none; }
+
+  .tabla thead { display: none; }
+  .tabla, .tabla tbody, .tabla tr, .tabla td { display: block; width: 100%; }
+  .tabla { background: transparent; }
+  .tabla tr {
+    background: #ffffff;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    padding: 6px 4px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  }
+  .tabla td {
+    border: none;
+    padding: 4px 10px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    text-align: right;
+  }
+  .tabla td[data-label]::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #4b5563;
+    text-align: left;
+  }
+  .tabla td:first-child { white-space: normal; }
+  .tabla td code { word-break: break-all; }
+}

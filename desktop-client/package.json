@@ -6,7 +6,8 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "build:android": "ng build --configuration production,android && npx cap sync android"
   },
   "prettier": {
     "printWidth": 100,
@@ -30,6 +31,7 @@
     "@angular/router": "^20.3.0",
     "@capacitor/core": "^8.6.3",
     "@ionic/angular": "^8.8.21",
+    "chart.js": "^4.6.3",
     "ionicons": "^8.1.1",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",

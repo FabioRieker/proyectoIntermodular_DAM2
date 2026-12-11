@@ -9,7 +9,7 @@
   <p>Runs Trivy on the server against the audit folder and lists real public CVEs found in the dependencies.</p>
 
   @if (auth.canEdit()) {
-    <ion-button (click)="launch()" [disabled]="current?.status === 'EN_CURSO'">Launch audit</ion-button>
+    <ion-button (click)="launch()" [disabled]="current?.status === 'EN_CURSO' || !network.online">Launch audit</ion-button>
   } @else {
     <p>Your role (VIEWER) can see the results but cannot launch audits.</p>
   }
@@ -48,11 +48,11 @@
             <tbody>
               @for (f of job.findings; track $index) {
                 <tr>
-                  <td>{{ f.id }}</td>
-                  <td>{{ f.packageName }}</td>
-                  <td>{{ f.installedVersion }}</td>
-                  <td>{{ f.fixedVersion ?? '-' }}</td>
-                  <td>{{ f.severity }}</td>
+                  <td data-label="CVE">{{ f.id }}</td>
+                  <td data-label="Package">{{ f.packageName }}</td>
+                  <td data-label="Installed">{{ f.installedVersion }}</td>
+                  <td data-label="Fixed in">{{ f.fixedVersion ?? '-' }}</td>
+                  <td data-label="Severity">{{ f.severity }}</td>
                 </tr>
               } @empty {
                 <tr><td colspan="5">No vulnerabilities found.</td></tr>
@@ -77,10 +77,10 @@
     <tbody>
       @for (h of history; track h.id) {
         <tr>
-          <td>{{ h.createdAt | date:'dd/MM/yyyy HH:mm' }}</td>
-          <td>{{ h.requestedBy }}</td>
-          <td>{{ statusLabels[h.status] }}</td>
-          <td>{{ h.findings ? h.findings.length : '-' }}</td>
+          <td data-label="Started">{{ h.createdAt | date:'dd/MM/yyyy HH:mm' }}</td>
+          <td data-label="Requested by">{{ h.requestedBy }}</td>
+          <td data-label="Status">{{ statusLabels[h.status] }}</td>
+          <td data-label="Findings">{{ h.findings ? h.findings.length : '-' }}</td>
         </tr>
       } @empty {
         <tr><td colspan="4">No audits yet.</td></tr>

@@ -35,7 +35,7 @@ export class LoginPage {
       next: () => {
         this.loading = false;
         this.password = '';
-        this.router.navigateByUrl('/vulnerabilities');
+        this.router.navigateByUrl('/dashboard');
       },
       error: (err: HttpErrorResponse) => {
         this.loading = false;
