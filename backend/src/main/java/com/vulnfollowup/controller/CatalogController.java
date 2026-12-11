@@ -17,11 +17,13 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.vulnfollowup.dto.AssetRequest;
 import com.vulnfollowup.dto.AssetResponse;
+import com.vulnfollowup.dto.ProviderReportResponse;
 import com.vulnfollowup.dto.ProviderRequest;
 import com.vulnfollowup.dto.ProviderResponse;
 import com.vulnfollowup.repository.AssetRepository;
 import com.vulnfollowup.repository.ProviderRepository;
 import com.vulnfollowup.service.CatalogManagementService;
+import com.vulnfollowup.service.ProviderReportService;
 
 import jakarta.validation.Valid;
 
@@ -37,12 +39,14 @@ public class CatalogController {
     private final AssetRepository assets;
     private final ProviderRepository providers;
     private final CatalogManagementService management;
+    private final ProviderReportService reports;
 
     public CatalogController(AssetRepository assets, ProviderRepository providers,
-                             CatalogManagementService management) {
+                             CatalogManagementService management, ProviderReportService reports) {
         this.assets = assets;
         this.providers = providers;
         this.management = management;
+        this.reports = reports;
     }
 
     /**
@@ -76,6 +80,11 @@ public class CatalogController {
         return providers.findAll(Sort.by("code")).stream()
             .map(ProviderResponse::of)
             .toList();
+    }
+
+    @GetMapping("/api/providers/{code}/report")
+    public ProviderReportResponse providerReport(@PathVariable String code) {
+        return reports.report(code);
     }
 
     @PostMapping("/api/providers")
