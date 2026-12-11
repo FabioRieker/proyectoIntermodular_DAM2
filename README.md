@@ -62,6 +62,20 @@ npm install
 npm start
 ```
 
+### Database: Flyway and the SQL scripts
+
+The backend database must be empty only the first time you set it up. On that first start, Flyway
+creates the tables, the roles and the test users (`backend/src/main/resources/db`). The
+`vulnfollowup` database that `docker compose` creates is already empty, so you don't need to run any
+script before starting the backend. Later starts reuse the same database, with its data and the
+Flyway history.
+
+`database/schema.sql`, `database/data.sql` and `database/comprobar.sql` are the SQL deliverable. They
+let you review the data model with `psql`. Run them in that order on a separate empty database, never
+on the one the backend uses. If the backend starts on a database created with these scripts, Flyway
+stops with *"Found non-empty schema(s) "public" but no schema history table"*.
+[`database/README.md`](database/README.md) explains both routes step by step.
+
 ### Configuration
 
 All the credentials are read from environment variables. The repository only contains development
@@ -166,7 +180,7 @@ check that the duplicates are rejected.
 │   ├── generar-certificado.sh  # Self-signed SSL certificate for local HTTPS
 │   └── tests/           # Postman collection and environment
 ├── data/                # JSON test data and audit-target folder for the scanner
-├── database/            # SQL checks; migrations live in backend/src/main/resources/db
+├── database/            # SQL scripts (schema, sample data, checks); Flyway migrations live in backend/src/main/resources/db
 ├── desktop-client/      # Ionic + Angular web application (DI)
 ├── docs/                # Technical documentation per module
 │   ├── ad/              # Entity-relationship diagram
