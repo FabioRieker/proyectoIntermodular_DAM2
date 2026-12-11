@@ -1,0 +1,24 @@
+Comparación de identificadores antes y después del lote inválido
+Files validos-antes.txt and validos-despues.txt are identical
+
+Identificadores conservados
+VFU-IMP-0001
+VFU-IMP-0002
+VFU-IMP-0003
+VFU-IMP-0004
+VFU-IMP-0005
+VFU-IMP-0006
+VFU-IMP-0007
+VFU-IMP-0008
+VFU-IMP-0009
+VFU-IMP-0010
+VFU-IMP-0011
+VFU-IMP-0012
+VFU-IMP-0013
+VFU-IMP-0014
+VFU-IMP-0015
+VFU-IMP-0016
+VFU-IMP-0017
+VFU-IMP-0018
+VFU-IMP-0019
+VFU-IMP-0020

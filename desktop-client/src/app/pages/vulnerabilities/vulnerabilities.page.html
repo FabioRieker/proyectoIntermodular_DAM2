@@ -2,7 +2,7 @@
   <ion-toolbar color="primary">
     <ion-buttons slot="start"><ion-menu-button aria-label="Open menu"></ion-menu-button></ion-buttons>
     <ion-title>Vulnerabilities</ion-title>
-    @if (auth.canEdit()) {
+    @if (auth.canEdit() && network.online) {
       <ion-buttons slot="end">
         <ion-button routerLink="/vulnerabilities/new">+ New</ion-button>
       </ion-buttons>
@@ -11,8 +11,12 @@
 </ion-header>
 
 <ion-content class="ion-padding">
+  <!-- En el móvil los filtros se pliegan para dejar sitio a la lista -->
+  <ion-button class="filters-toggle" fill="outline" expand="block" (click)="showFilters = !showFilters"
+    [attr.aria-expanded]="showFilters">{{ showFilters ? 'Hide filters' : 'Show filters' }}</ion-button>
+
   <!-- Filtros combinados -->
-  <section aria-label="Filters">
+  <section aria-label="Filters" class="filters" [class.open]="showFilters">
     <ion-grid>
       <ion-row>
         <ion-col size="12" size-md="3">
@@ -72,13 +76,13 @@
       <tbody>
         @for (v of vulnerabilities; track v.id) {
           <tr>
-            <td><a [routerLink]="['/vulnerabilities', v.identifier]">{{ v.identifier }}</a></td>
-            <td>{{ v.title }}</td>
-            <td>{{ v.baseScore ?? '-' }}</td>
-            <td>
+            <td data-label="Identifier"><a [routerLink]="['/vulnerabilities', v.identifier]">{{ v.identifier }}</a></td>
+            <td data-label="Title">{{ v.title }}</td>
+            <td data-label="CVSS">{{ v.baseScore ?? '-' }}</td>
+            <td data-label="Severity">
               @if (v.severity) { <span class="sev sev-{{ v.severity }}">{{ severityLabels[v.severity] }}</span> }
             </td>
-            <td>{{ statusLabels[v.status] }}</td>
+            <td data-label="Status">{{ statusLabels[v.status] }}</td>
           </tr>
         } @empty {
           <tr><td colspan="5">No vulnerabilities match the filters.</td></tr>

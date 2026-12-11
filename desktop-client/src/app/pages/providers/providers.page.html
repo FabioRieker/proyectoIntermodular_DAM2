@@ -26,13 +26,13 @@
       <tbody>
         @for (p of providers; track p.code) {
           <tr>
-            <td>{{ p.code }}</td>
-            <td>{{ p.name }}</td>
-            <td>{{ p.service }}</td>
-            <td>{{ criticalityLabels[p.criticality] }}</td>
-            <td>{{ p.contractRef }}</td>
-            <td>{{ p.reviewDate | date:'dd/MM/yyyy' }}</td>
-            <td>{{ p.contact }}</td>
+            <td data-label="Code">{{ p.code }}</td>
+            <td data-label="Name">{{ p.name }}</td>
+            <td data-label="Service">{{ p.service }}</td>
+            <td data-label="Criticality">{{ criticalityLabels[p.criticality] }}</td>
+            <td data-label="Contract">{{ p.contractRef }}</td>
+            <td data-label="Next review">{{ p.reviewDate | date:'dd/MM/yyyy' }}</td>
+            <td data-label="Contact">{{ p.contact }}</td>
           </tr>
         } @empty {
           <tr><td colspan="7">No providers found.</td></tr>

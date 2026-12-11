@@ -39,8 +39,36 @@ export interface VulnerabilityDetail {
   description: string;
   detectedOn: string;
   status: string;
+  assigneeEmail: string | null;
+  dueDate: string | null;
+  version: number; // hay que devolverla al modificar el caso (control de concurrencia)
   assetCodes: string[];
   assessments: Assessment[];
+}
+
+// Cambio de estado (CU4). Lo que vaya a null no se modifica
+export interface RemediationRequest {
+  version: number;
+  status: string | null;
+  assigneeEmail: string | null;
+  dueDate: string | null;
+  comment: string | null;
+  evidence: string | null;
+}
+
+export interface RemediationEvent {
+  occurredAt: string;
+  actorEmail: string;
+  previousStatus: string;
+  newStatus: string;
+  comment: string | null;
+  evidence: string | null;
+}
+
+export interface Assignee {
+  id: number;
+  email: string;
+  role: string;
 }
 
 export interface VulnerabilityRequest {
@@ -61,6 +89,17 @@ export interface Asset {
   environment: string;
   active: boolean;
   ownerEmail: string;
+  providerCode: string | null;
+}
+
+// Alta de activo (CU2)
+export interface AssetRequest {
+  code: string;
+  name: string;
+  type: string;
+  environment: string;
+  active: boolean;
+  ownerEmail: string | null;
   providerCode: string | null;
 }
 
@@ -100,4 +139,23 @@ export interface VulnerabilityFilters {
   assetCode?: string;
   minScore?: number | null;
   maxScore?: number | null;
+}
+
+// Números del dashboard (GET /api/dashboard/summary)
+export interface DashboardSummary {
+  total: number;
+  pending: number; // ABIERTA + PENDIENTE_DE_REMEDIACION
+  overdue: number; // pendientes con la fecha objetivo vencida
+  bySeverity: { [severity: string]: number };
+  byStatus: { [status: string]: number };
+}
+
+// Informe de pendientes que se genera en segundo plano (POST /api/reports)
+export interface ReportJob {
+  id: string;
+  requestedBy: string;
+  createdAt: string;
+  status: string; // EN_CURSO, COMPLETADO o FALLIDO
+  finishedAt: string | null;
+  error: string | null;
 }

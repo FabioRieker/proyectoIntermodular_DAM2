@@ -1,0 +1,280 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_ProveedoresTIC" targetNamespace="https://vulnfollowup.local/bpmn/sge">
+  <bpmn:collaboration id="Collaboration_ProveedoresTIC">
+    <bpmn:participant id="Pool_Entidad" name="Entidad financiera · Proveedores TIC" processRef="Process_ProveedoresTIC" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_ProveedoresTIC" name="Gestión de proveedores TIC" isExecutable="false">
+    <bpmn:documentation>Fuentes: VulnFollowUp_Enunciado.pdf (apartado 11.5), notas de Fabio del 28/11 y 09/12/2026, CatalogController y ProviderRequest de la rama del hito. ADMIN gestiona el catálogo; ANALYST y VIEWER consultan. Supuestos: el responsable TIC (ANALYST) evalúa y revisa. ADMIN registra ficha y activos en este flujo, aunque ANALYST también puede dar de alta activos. La periodicidad se acuerda internamente. El contrato completo, la agenda, la decisión de continuidad y la próxima fecha se gestionan fuera de VulnFollowUp.</bpmn:documentation>
+    <bpmn:laneSet id="Lanes_Proveedores">
+      <bpmn:lane id="Lane_TIC" name="Responsable TIC (ANALYST) · gestión humana">
+        <bpmn:flowNodeRef>Inicio</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Evaluar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Fecha</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Consultar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Revisar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Continua</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Agendar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Fin</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Admin" name="Administrador del catálogo (ADMIN) · gestión humana">
+        <bpmn:flowNodeRef>Contrato</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Asociar</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_App" name="VulnFollowUp · funciones implementadas">
+        <bpmn:flowNodeRef>GuardarProveedor</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GuardarActivo</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Mostrar</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Inicio" name="Necesidad de servicio TIC">
+      <bpmn:outgoing>Flow_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:manualTask id="Evaluar" name="Evaluar servicio y criticidad (BAJA, MEDIA o ALTA)">
+      <bpmn:incoming>Flow_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_2</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:userTask id="Contrato" name="Registrar ficha, referencia del contrato y fecha de revisión">
+      <bpmn:incoming>Flow_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_3</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="GuardarProveedor" name="Guardar proveedor en el catálogo">
+      <bpmn:documentation>POST /api/providers. Persiste servicio, criticidad, referencia contractual, fecha de revisión y contacto.</bpmn:documentation>
+      <bpmn:incoming>Flow_3</bpmn:incoming>
+      <bpmn:outgoing>Flow_4</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="Asociar" name="Dar de alta activo con el código del proveedor">
+      <bpmn:incoming>Flow_4</bpmn:incoming>
+      <bpmn:outgoing>Flow_5</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="GuardarActivo" name="Guardar activo y su vínculo al proveedor">
+      <bpmn:documentation>POST /api/assets. Registra el activo con providerCode.</bpmn:documentation>
+      <bpmn:incoming>Flow_5</bpmn:incoming>
+      <bpmn:outgoing>Flow_6</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:intermediateCatchEvent id="Fecha" name="Fecha acordada · agenda externa">
+      <bpmn:documentation>Evento de negocio. La fecha se controla en la agenda externa del responsable TIC.</bpmn:documentation>
+      <bpmn:incoming>Flow_6</bpmn:incoming>
+      <bpmn:outgoing>Flow_7</bpmn:outgoing>
+      <bpmn:incoming>Flow_13</bpmn:incoming>
+      <bpmn:timerEventDefinition id="Timer_FechaRevision">
+        <bpmn:timeDate xsi:type="bpmn:tFormalExpression">fechaRevisionAcordada</bpmn:timeDate>
+      </bpmn:timerEventDefinition>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:userTask id="Consultar" name="Consultar ficha y activos del proveedor">
+      <bpmn:incoming>Flow_7</bpmn:incoming>
+      <bpmn:outgoing>Flow_8</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Mostrar" name="Devolver catálogo de proveedores y activos">
+      <bpmn:documentation>GET /api/providers y GET /api/assets con el filtro providerCode.</bpmn:documentation>
+      <bpmn:incoming>Flow_8</bpmn:incoming>
+      <bpmn:outgoing>Flow_9</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:manualTask id="Revisar" name="Revisar contrato, activos y criticidad">
+      <bpmn:incoming>Flow_9</bpmn:incoming>
+      <bpmn:outgoing>Flow_10</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:exclusiveGateway id="Continua" name="¿Continúa el servicio?" default="Flow_12">
+      <bpmn:incoming>Flow_10</bpmn:incoming>
+      <bpmn:outgoing>Flow_11</bpmn:outgoing>
+      <bpmn:outgoing>Flow_12</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:manualTask id="Agendar" name="Anotar decisión y fijar la próxima revisión">
+      <bpmn:incoming>Flow_11</bpmn:incoming>
+      <bpmn:outgoing>Flow_13</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:endEvent id="Fin" name="Fin del seguimiento">
+      <bpmn:documentation>Fin de este seguimiento manual. No dispara una baja automática en el catálogo.</bpmn:documentation>
+      <bpmn:incoming>Flow_12</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Inicio" targetRef="Evaluar" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Evaluar" targetRef="Contrato" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Contrato" targetRef="GuardarProveedor" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="GuardarProveedor" targetRef="Asociar" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Asociar" targetRef="GuardarActivo" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="GuardarActivo" targetRef="Fecha" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Fecha" targetRef="Consultar" />
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="Consultar" targetRef="Mostrar" />
+    <bpmn:sequenceFlow id="Flow_9" sourceRef="Mostrar" targetRef="Revisar" />
+    <bpmn:sequenceFlow id="Flow_10" sourceRef="Revisar" targetRef="Continua" />
+    <bpmn:sequenceFlow id="Flow_11" sourceRef="Continua" targetRef="Agendar" name="Sí">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">continuaServicio</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_12" sourceRef="Continua" targetRef="Fin" name="No" />
+    <bpmn:sequenceFlow id="Flow_13" sourceRef="Agendar" targetRef="Fecha" />
+    <bpmn:textAnnotation id="Supuestos">
+      <bpmn:text>Supuesto de roles: el responsable TIC evalúa y revisa. ADMIN registra el catálogo y los activos en este flujo.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Association_Supuestos" sourceRef="Evaluar" targetRef="Supuestos" />
+    <bpmn:textAnnotation id="ContratoExterno">
+      <bpmn:text>La aplicación guarda la referencia del contrato y la fecha acordada. El documento contractual se custodia fuera.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Association_ContratoExterno" sourceRef="GuardarProveedor" targetRef="ContratoExterno" />
+    <bpmn:textAnnotation id="AgendaExterna">
+      <bpmn:text>Supuesto de periodicidad: la fecha y la frecuencia se acuerdan internamente. La agenda, la decisión de continuidad y la próxima fecha se gestionan fuera de VulnFollowUp.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Association_AgendaExterna" sourceRef="Agendar" targetRef="AgendaExterna" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_ProveedoresTIC" name="Gestión de proveedores TIC">
+    <bpmndi:BPMNPlane id="Plane_ProveedoresTIC" bpmnElement="Collaboration_ProveedoresTIC">
+      <bpmndi:BPMNShape id="Pool_Entidad_di" bpmnElement="Pool_Entidad" isHorizontal="true">
+        <dc:Bounds x="30" y="94" width="1990" height="586" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_TIC_di" bpmnElement="Lane_TIC" isHorizontal="true">
+        <dc:Bounds x="60" y="94" width="1960" height="249" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Admin_di" bpmnElement="Lane_Admin" isHorizontal="true">
+        <dc:Bounds x="60" y="343" width="1960" height="150" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_App_di" bpmnElement="Lane_App" isHorizontal="true">
+        <dc:Bounds x="60" y="493" width="1960" height="187" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Inicio_di" bpmnElement="Inicio">
+        <dc:Bounds x="100" y="202" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="65" y="243" width="105" height="30" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Evaluar_di" bpmnElement="Evaluar">
+        <dc:Bounds x="175" y="175" width="155" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Contrato_di" bpmnElement="Contrato">
+        <dc:Bounds x="365" y="365" width="166" height="96" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GuardarProveedor_di" bpmnElement="GuardarProveedor">
+        <dc:Bounds x="565" y="550" width="152" height="86" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Asociar_di" bpmnElement="Asociar">
+        <dc:Bounds x="745" y="365" width="157" height="96" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GuardarActivo_di" bpmnElement="GuardarActivo">
+        <dc:Bounds x="930" y="550" width="160" height="86" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Fecha_di" bpmnElement="Fecha">
+        <dc:Bounds x="1135" y="202" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1092" y="245" width="122" height="30" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Consultar_di" bpmnElement="Consultar">
+        <dc:Bounds x="1205" y="175" width="150" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Mostrar_di" bpmnElement="Mostrar">
+        <dc:Bounds x="1380" y="550" width="160" height="86" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Revisar_di" bpmnElement="Revisar">
+        <dc:Bounds x="1565" y="175" width="145" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Continua_di" bpmnElement="Continua" isMarkerVisible="true">
+        <dc:Bounds x="1740" y="195" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1705" y="151" width="121" height="23" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Agendar_di" bpmnElement="Agendar">
+        <dc:Bounds x="1840" y="175" width="155" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Fin_di" bpmnElement="Fin">
+        <dc:Bounds x="1747" y="282" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1713" y="319" width="105" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Supuestos_di" bpmnElement="Supuestos">
+        <dc:Bounds x="115" y="724" width="445" height="65" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ContratoExterno_di" bpmnElement="ContratoExterno">
+        <dc:Bounds x="598" y="724" width="420" height="65" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="AgendaExterna_di" bpmnElement="AgendaExterna">
+        <dc:Bounds x="1345" y="724" width="650" height="65" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1">
+        <di:waypoint x="136" y="220" />
+        <di:waypoint x="175" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2">
+        <di:waypoint x="330" y="220" />
+        <di:waypoint x="346" y="220" />
+        <di:waypoint x="346" y="413" />
+        <di:waypoint x="365" y="413" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3">
+        <di:waypoint x="531" y="413" />
+        <di:waypoint x="547" y="413" />
+        <di:waypoint x="547" y="593" />
+        <di:waypoint x="565" y="593" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_4_di" bpmnElement="Flow_4">
+        <di:waypoint x="717" y="593" />
+        <di:waypoint x="731" y="593" />
+        <di:waypoint x="731" y="413" />
+        <di:waypoint x="745" y="413" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_5_di" bpmnElement="Flow_5">
+        <di:waypoint x="902" y="413" />
+        <di:waypoint x="916" y="413" />
+        <di:waypoint x="916" y="593" />
+        <di:waypoint x="930" y="593" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_6_di" bpmnElement="Flow_6">
+      <di:waypoint x="1010" y="550" />
+      <di:waypoint x="1010" y="220" />
+      <di:waypoint x="1135" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_7_di" bpmnElement="Flow_7">
+        <di:waypoint x="1171" y="220" />
+        <di:waypoint x="1205" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_8_di" bpmnElement="Flow_8">
+        <di:waypoint x="1355" y="220" />
+        <di:waypoint x="1367" y="220" />
+        <di:waypoint x="1367" y="593" />
+        <di:waypoint x="1380" y="593" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_9_di" bpmnElement="Flow_9">
+        <di:waypoint x="1540" y="593" />
+        <di:waypoint x="1552" y="593" />
+        <di:waypoint x="1552" y="220" />
+        <di:waypoint x="1565" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_10_di" bpmnElement="Flow_10">
+        <di:waypoint x="1710" y="220" />
+        <di:waypoint x="1740" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_11_di" bpmnElement="Flow_11">
+        <di:waypoint x="1790" y="220" />
+        <di:waypoint x="1840" y="220" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1806" y="198" width="16" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_12_di" bpmnElement="Flow_12">
+        <di:waypoint x="1765" y="245" />
+        <di:waypoint x="1765" y="282" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1774" y="254" width="21" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_13_di" bpmnElement="Flow_13">
+        <di:waypoint x="1917" y="175" />
+        <di:waypoint x="1917" y="121" />
+        <di:waypoint x="1153" y="121" />
+        <di:waypoint x="1153" y="202" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Association_Supuestos_di" bpmnElement="Association_Supuestos">
+        <di:waypoint x="253" y="265" />
+        <di:waypoint x="253" y="724" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Association_ContratoExterno_di" bpmnElement="Association_ContratoExterno">
+        <di:waypoint x="641" y="636" />
+        <di:waypoint x="641" y="724" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Association_AgendaExterna_di" bpmnElement="Association_AgendaExterna">
+        <di:waypoint x="1995" y="220" />
+        <di:waypoint x="2010" y="220" />
+        <di:waypoint x="2010" y="755" />
+        <di:waypoint x="1995" y="755" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

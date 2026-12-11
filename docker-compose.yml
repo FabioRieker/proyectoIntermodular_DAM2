@@ -3,15 +3,16 @@ services:
     image: postgres:16-alpine
     container_name: vulnfollowup-db
     environment:
-      POSTGRES_USER: vuln_admin
-      POSTGRES_PASSWORD: vuln_password_local
-      POSTGRES_DB: vulnfollowup
+      # Valores de desarrollo por defecto; se cambian en el fichero .env (ver .env.example)
+      POSTGRES_USER: ${POSTGRES_USER:-vuln_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-vuln_password_local}
+      POSTGRES_DB: ${POSTGRES_DB:-vulnfollowup}
     ports:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U vuln_admin -d vulnfollowup"]
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -28,9 +29,12 @@ services:
       postgres-db:
         condition: service_healthy
     environment:
-      DB_URL: jdbc:postgresql://postgres-db:5432/vulnfollowup
-      DB_USER: vuln_admin
-      DB_PASSWORD: vuln_password_local
+      DB_URL: jdbc:postgresql://postgres-db:5432/${POSTGRES_DB:-vulnfollowup}
+      DB_USER: ${POSTGRES_USER:-vuln_admin}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-vuln_password_local}
+      # Sin .env se usa el secreto de desarrollo de application.yml
+      JWT_SECRET: ${JWT_SECRET:-dev-only-secret-change-in-production-256-bits-minimum-length-here}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:4200,http://localhost:8100,http://localhost}
       NVD_API_KEY: ${NVD_API_KEY:-}
     ports:
       - "${BACKEND_PORT:-8080}:8080"

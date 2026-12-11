@@ -1,0 +1,5 @@
+2026-12-10T19:19:19.994+01:00  INFO 146191 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://127.0.0.1:44719/vfu_sge_informe (PostgreSQL 18.7)
+[INFO] Running com.vulnfollowup.ProviderReportTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.038 s -- in com.vulnfollowup.ProviderReportTest
+[INFO] Tests run: 113, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS

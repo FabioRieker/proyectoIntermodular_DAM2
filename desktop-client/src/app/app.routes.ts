@@ -2,9 +2,13 @@ import { Routes } from '@angular/router';
 import { authGuard } from './core/auth.guard';
 
 export const routes: Routes = [
-  { path: '', redirectTo: 'vulnerabilities', pathMatch: 'full' },
+  { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
   { path: 'login', loadComponent: () => import('./pages/login/login.page').then(m => m.LoginPage) },
   // El resto de pantallas solo se pueden abrir con sesión iniciada
+  {
+    path: 'dashboard', canActivate: [authGuard],
+    loadComponent: () => import('./pages/dashboard/dashboard.page').then(m => m.DashboardPage)
+  },
   {
     path: 'vulnerabilities', canActivate: [authGuard],
     loadComponent: () => import('./pages/vulnerabilities/vulnerabilities.page').then(m => m.VulnerabilitiesPage)
@@ -30,5 +34,5 @@ export const routes: Routes = [
     path: 'audit', canActivate: [authGuard],
     loadComponent: () => import('./pages/audit/audit.page').then(m => m.AuditPage)
   },
-  { path: '**', redirectTo: 'vulnerabilities' }
+  { path: '**', redirectTo: 'dashboard' }
 ];

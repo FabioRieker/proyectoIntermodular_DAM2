@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="844" viewBox="0 0 760 844">
+<rect width="760" height="844" fill="#FFFFFF"/>
+<rect x="0" y="0" width="390" height="844" rx="28" fill="#F4F4F4" stroke="#777777" stroke-width="2"/>
+<text xml:space="preserve" x="24" y="30" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="normal" fill="#333333" text-anchor="start">12:00</text>
+<rect x="1" y="44" width="388" height="56" rx="0" fill="#777777" stroke="none" stroke-width="1.5"/>
+<text xml:space="preserve" x="20" y="79" font-family="Arial, 'Liberation Sans', sans-serif" font-size="20" font-weight="bold" fill="#FFFFFF" text-anchor="start">☰</text>
+<text xml:space="preserve" x="60" y="79" font-family="Arial, 'Liberation Sans', sans-serif" font-size="18" font-weight="bold" fill="#FFFFFF" text-anchor="start">Vulnerabilities</text>
+<text xml:space="preserve" x="372" y="78" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="end">+ NEW</text>
+<rect x="16" y="120" width="358" height="40" rx="4" fill="#FFFFFF" stroke="#555555" stroke-width="1.5"/>
+<text xml:space="preserve" x="195.0" y="145.0" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="bold" fill="#555555" text-anchor="middle">SHOW FILTERS</text>
+<text xml:space="preserve" x="16" y="190" font-family="Arial, 'Liberation Sans', sans-serif" font-size="14" font-weight="normal" fill="#333333" text-anchor="start">21 vulnerabilities found</text>
+<rect x="16" y="210" width="358" height="176" rx="10" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="1.5"/>
+<text xml:space="preserve" x="32" y="240" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="bold" fill="#666666" text-anchor="start">Identifier</text>
+<rect x="248" y="230" width="110" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<text xml:space="preserve" x="32" y="272" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="bold" fill="#666666" text-anchor="start">Title</text>
+<rect x="208" y="262" width="150" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<text xml:space="preserve" x="32" y="304" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="bold" fill="#666666" text-anchor="start">CVSS</text>
+<rect x="328" y="294" width="30" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<text xml:space="preserve" x="32" y="336" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="bold" fill="#666666" text-anchor="start">Severity</text>
+<rect x="282" y="323" width="80" height="20" rx="10" fill="#BDBDBD" stroke="none" stroke-width="1.5"/>
+<text xml:space="preserve" x="322.0" y="338" font-family="Arial, 'Liberation Sans', sans-serif" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Critical</text>
+<text xml:space="preserve" x="32" y="368" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="bold" fill="#666666" text-anchor="start">Status</text>
+<rect x="308" y="358" width="50" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<rect x="16" y="400" width="358" height="176" rx="10" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="1.5"/>
+<text xml:space="preserve" x="32" y="430" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="bold" fill="#666666" text-anchor="start">Identifier</text>
+<rect x="248" y="420" width="110" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<text xml:space="preserve" x="32" y="462" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="bold" fill="#666666" text-anchor="start">Title</text>
+<rect x="208" y="452" width="150" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<text xml:space="preserve" x="32" y="494" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="bold" fill="#666666" text-anchor="start">CVSS</text>
+<rect x="328" y="484" width="30" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<text xml:space="preserve" x="32" y="526" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="bold" fill="#666666" text-anchor="start">Severity</text>
+<rect x="282" y="513" width="80" height="20" rx="10" fill="#BDBDBD" stroke="none" stroke-width="1.5"/>
+<text xml:space="preserve" x="322.0" y="528" font-family="Arial, 'Liberation Sans', sans-serif" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Critical</text>
+<text xml:space="preserve" x="32" y="558" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="bold" fill="#666666" text-anchor="start">Status</text>
+<rect x="308" y="548" width="50" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<rect x="16" y="590" width="358" height="176" rx="10" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="1.5"/>
+<text xml:space="preserve" x="32" y="620" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="bold" fill="#666666" text-anchor="start">Identifier</text>
+<rect x="248" y="610" width="110" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<text xml:space="preserve" x="32" y="652" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="bold" fill="#666666" text-anchor="start">Title</text>
+<rect x="208" y="642" width="150" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<text xml:space="preserve" x="32" y="684" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="bold" fill="#666666" text-anchor="start">CVSS</text>
+<rect x="328" y="674" width="30" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<text xml:space="preserve" x="32" y="716" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="bold" fill="#666666" text-anchor="start">Severity</text>
+<rect x="282" y="703" width="80" height="20" rx="10" fill="#BDBDBD" stroke="none" stroke-width="1.5"/>
+<text xml:space="preserve" x="322.0" y="718" font-family="Arial, 'Liberation Sans', sans-serif" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Critical</text>
+<text xml:space="preserve" x="32" y="748" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="bold" fill="#666666" text-anchor="start">Status</text>
+<rect x="308" y="738" width="50" height="10" rx="5" fill="#E6E6E6" stroke="none" stroke-width="1.5"/>
+<circle cx="10" cy="222" r="11" fill="#2B6CB0"/>
+<text xml:space="preserve" x="10" y="226" font-family="Arial, 'Liberation Sans', sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">1</text>
+<circle cx="10" cy="140" r="11" fill="#2B6CB0"/>
+<text xml:space="preserve" x="10" y="144" font-family="Arial, 'Liberation Sans', sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">2</text>
+<circle cx="52" cy="62" r="11" fill="#2B6CB0"/>
+<text xml:space="preserve" x="52" y="66" font-family="Arial, 'Liberation Sans', sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">3</text>
+<text xml:space="preserve" x="460" y="40" font-family="Arial, 'Liberation Sans', sans-serif" font-size="16" font-weight="bold" fill="#333333" text-anchor="start">08 · Móvil: listado en tarjetas</text>
+<text xml:space="preserve" x="460" y="62" font-family="Arial, 'Liberation Sans', sans-serif" font-size="12" font-weight="normal" fill="#777777" text-anchor="start">Wireframe · baja fidelidad</text>
+<circle cx="471" cy="96" r="11" fill="#2B6CB0"/>
+<text xml:space="preserve" x="471" y="100" font-family="Arial, 'Liberation Sans', sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">1</text>
+<text xml:space="preserve" x="492" y="100" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="normal" fill="#333333" text-anchor="start">Por debajo de 768 px las</text>
+<text xml:space="preserve" x="492" y="118" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="normal" fill="#333333" text-anchor="start">tablas pasan a tarjetas</text>
+<circle cx="471" cy="154" r="11" fill="#2B6CB0"/>
+<text xml:space="preserve" x="471" y="158" font-family="Arial, 'Liberation Sans', sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">2</text>
+<text xml:space="preserve" x="492" y="158" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="normal" fill="#333333" text-anchor="start">Filtros plegados detrás</text>
+<text xml:space="preserve" x="492" y="176" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="normal" fill="#333333" text-anchor="start">de un botón</text>
+<circle cx="471" cy="212" r="11" fill="#2B6CB0"/>
+<text xml:space="preserve" x="471" y="216" font-family="Arial, 'Liberation Sans', sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">3</text>
+<text xml:space="preserve" x="492" y="216" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="normal" fill="#333333" text-anchor="start">Menú lateral detrás de ☰</text>
+</svg>

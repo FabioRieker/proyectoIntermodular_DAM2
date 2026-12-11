@@ -2,10 +2,49 @@
   <ion-toolbar color="primary">
     <ion-buttons slot="start"><ion-menu-button aria-label="Open menu"></ion-menu-button></ion-buttons>
     <ion-title>Assets</ion-title>
+    @if (auth.canEdit() && network.online) {
+      <ion-buttons slot="end">
+        <ion-button (click)="showForm = !showForm">{{ showForm ? 'Close' : '+ New' }}</ion-button>
+      </ion-buttons>
+    }
   </ion-toolbar>
 </ion-header>
 
 <ion-content class="ion-padding">
+  <!-- CU2: alta de activo (ADMIN y ANALYST) -->
+  @if (showForm && auth.canEdit()) {
+    <ion-card>
+      <ion-card-header><ion-card-title><h2>New asset</h2></ion-card-title></ion-card-header>
+      <ion-card-content>
+        <form (ngSubmit)="save()">
+          <ion-input label="Code *" labelPlacement="stacked" fill="outline" name="code" placeholder="AST-CRM"
+            maxlength="40" [(ngModel)]="form.code"></ion-input>
+          <ion-input label="Name *" labelPlacement="stacked" fill="outline" name="name" class="ion-margin-top"
+            [(ngModel)]="form.name"></ion-input>
+          <ion-select label="Type *" labelPlacement="stacked" fill="outline" name="type" class="ion-margin-top" [(ngModel)]="form.type">
+            @for (t of assetTypes; track t) { <ion-select-option [value]="t">{{ t }}</ion-select-option> }
+          </ion-select>
+          <ion-select label="Environment *" labelPlacement="stacked" fill="outline" name="environment" class="ion-margin-top"
+            [(ngModel)]="form.environment">
+            @for (e of environments; track e) { <ion-select-option [value]="e">{{ e }}</ion-select-option> }
+          </ion-select>
+          <ion-select label="ICT provider" labelPlacement="stacked" fill="outline" name="provider" class="ion-margin-top"
+            [(ngModel)]="form.providerCode">
+            <ion-select-option [value]="null">None (internal asset)</ion-select-option>
+            @for (p of providers; track p.code) { <ion-select-option [value]="p.code">{{ p.code }} · {{ p.name }}</ion-select-option> }
+          </ion-select>
+          <ion-input label="Owner email (empty = you)" labelPlacement="stacked" fill="outline" type="email" name="owner"
+            class="ion-margin-top" [(ngModel)]="form.ownerEmail"></ion-input>
+          <ion-toggle name="active" class="ion-margin-top" [(ngModel)]="form.active">Active</ion-toggle>
+
+          <p class="error" aria-live="assertive">{{ formError }}</p>
+          <ion-button type="submit" expand="block" [disabled]="saving">Save asset</ion-button>
+        </form>
+      </ion-card-content>
+    </ion-card>
+  }
+  <p class="success" role="status">{{ formMessage }}</p>
+
   <ion-searchbar placeholder="Search by code or name" aria-label="Search assets" (ionInput)="search($event)"></ion-searchbar>
   <p class="error" aria-live="assertive">{{ error }}</p>
 
@@ -27,13 +66,13 @@
       <tbody>
         @for (a of filtered; track a.code) {
           <tr>
-            <td>{{ a.code }}</td>
-            <td>{{ a.name }}</td>
-            <td>{{ a.type }}</td>
-            <td>{{ a.environment }}</td>
-            <td>{{ a.ownerEmail }}</td>
-            <td>{{ a.providerCode ?? '-' }}</td>
-            <td>{{ a.active ? 'Yes' : 'No' }}</td>
+            <td data-label="Code">{{ a.code }}</td>
+            <td data-label="Name">{{ a.name }}</td>
+            <td data-label="Type">{{ a.type }}</td>
+            <td data-label="Environment">{{ a.environment }}</td>
+            <td data-label="Owner">{{ a.ownerEmail }}</td>
+            <td data-label="ICT provider">{{ a.providerCode ?? '-' }}</td>
+            <td data-label="Active">{{ a.active ? 'Yes' : 'No' }}</td>
           </tr>
         } @empty {
           <tr><td colspan="7">No assets found.</td></tr>

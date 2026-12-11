@@ -1,0 +1,16 @@
+PostgreSQL y migraciones
+18.7 (Ubuntu 18.7-0ubuntu0.26.04.1)
+ version |     description     | success 
+---------+---------------------+---------
+ 1       | esquema inicial     | t
+         | usuarios desarrollo | t
+(2 rows)
+
+
+Catálogo demo · POST /api/catalog/import
+HTTP 200
+{"result": "Catálogo cargado"}
+
+Lote válido · POST /api/vulnerabilities/import · data/vulnerabilities.json
+HTTP 200
+{"imported": 20}

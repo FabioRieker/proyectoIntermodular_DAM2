@@ -8,6 +8,7 @@ import {
 } from '@ionic/angular/standalone';
 import { ApiService } from '../../core/api.service';
 import { AuthService } from '../../core/auth.service';
+import { NetworkService } from '../../core/network.service';
 import { Asset, VulnerabilityFilters, VulnerabilitySummary } from '../../core/models';
 import { SEVERITY_LABELS, SEVERITY_VALUES, STATUS_LABELS, STATUS_VALUES } from '../../core/labels';
 
@@ -22,6 +23,10 @@ import { SEVERITY_LABELS, SEVERITY_VALUES, STATUS_LABELS, STATUS_VALUES } from '
 export class VulnerabilitiesPage implements OnInit {
   private api = inject(ApiService);
   auth = inject(AuthService);
+  network = inject(NetworkService);
+
+  // En el móvil los filtros empiezan plegados
+  showFilters = false;
 
   statusLabels = STATUS_LABELS;
   severityLabels = SEVERITY_LABELS;

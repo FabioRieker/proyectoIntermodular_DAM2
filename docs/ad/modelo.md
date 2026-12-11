@@ -13,28 +13,28 @@ erDiagram
     users ||..o{ remediation_events : documenta
 
     roles {
-        varchar code PK
+        varchar(16) code PK
     }
     users {
         bigint id PK
-        varchar email UK
-        varchar password_hash
-        varchar role FK
+        varchar(254) email UK
+        varchar(100) password_hash
+        varchar(16) role FK
         boolean enabled
     }
     providers {
         bigint id PK
-        varchar code UK
+        varchar(40) code UK
         text name
         text service
-        varchar criticality
+        varchar(8) criticality
         text contract_ref
         date review_date
         text contact
     }
     assets {
         bigint id PK
-        varchar code UK
+        varchar(40) code UK
         text name
         text type
         bigint owner_id FK
@@ -44,11 +44,11 @@ erDiagram
     }
     vulnerabilities {
         bigint id PK
-        varchar identifier UK
+        varchar(80) identifier UK
         text title
         text description
         date detected_on
-        varchar status
+        varchar(32) status
         bigint assignee_id FK
         date due_date
         bigint version
@@ -66,18 +66,18 @@ erDiagram
         bigint vulnerability_id FK
         timestamptz assessed_at
         bigint assessor_id FK
-        varchar cvss_version
+        varchar(3) cvss_version
         text vector
         numeric base_score
-        varchar severity
+        varchar(8) severity "generada"
     }
     remediation_events {
         bigint id PK
         bigint vulnerability_id FK
         bigint actor_id FK
         timestamptz occurred_at
-        varchar previous_status
-        varchar new_status
+        varchar(32) previous_status
+        varchar(32) new_status
         text comment
         text evidence
     }
