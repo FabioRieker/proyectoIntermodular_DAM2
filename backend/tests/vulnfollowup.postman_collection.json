@@ -358,10 +358,10 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "// 200 con imported = 20 la primera vez; 400 por clave duplicada si ya estaban importadas",
+                  "// 200 con imported = 20 la primera vez; si ya estaban importadas, 400 con el mensaje de la aplicación para el registro 1",
                   "pm.test(\"importadas o ya existentes\", () => {",
                   "    if (pm.response.code === 400) {",
-                  "        pm.expect(pm.response.json().message).to.include(\"already exists\");",
+                  "        pm.expect(pm.response.json().message).to.eql(\"Error en el registro 1 (VFU-IMP-0001): el identificador ya existe.\");",
                   "    } else {",
                   "        pm.response.to.have.status(200);",
                   "        pm.expect(pm.response.json().imported).to.eql(20);",
