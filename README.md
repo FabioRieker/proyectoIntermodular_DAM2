@@ -18,7 +18,7 @@ Development (DAM) at Instituto Nebrija.
 | :--- | :--- | :--- | :--- |
 | **Backend REST API** | `backend/` | JWT security with 3 roles, CVSS validation, remediation workflow, background dependency scanner and reports, concurrency control | `Java 21` `Spring Boot` `Maven` `JPA` |
 | **Web client (SPA)** | `desktop-client/` | Login, vulnerabilities with combined filters, CVSS history, assets, ICT providers, audit launcher | `Ionic` `Angular` `TypeScript` |
-| **Android app** | `android-app/` | In progress: same code as the web client, packaged with Capacitor | `Ionic` `Capacitor` |
+| **Android app** | `android-app/` | Same code as the web client, packaged with Capacitor, with an offline mode | `Ionic` `Capacitor` |
 | **Database** | `database/` `data/` | PostgreSQL schema (Flyway migrations), JSON test data and audit target folder | `PostgreSQL 16` `JSON` |
 | **CI/CD** | `.github/workflows/` | Build, tests and Trivy scan on every pull request; Docker images published from `main` | `GitHub Actions` `Docker` `Trivy` |
 
@@ -26,23 +26,49 @@ Development (DAM) at Instituto Nebrija.
 
 ## How to run it locally
 
-**Requirements:** Docker. You only need Java 21 and Node.js 20.19 or newer for development.
+**Requirements:** Git and Docker (started). Ports 4200, 8080 and 5432 must be free. Java 21 and
+Node.js 20.19 or newer are only needed for development, HTTPS and the tests.
+
+**On Windows**, run all the commands of this guide in **Git Bash** (installed with Git), not in
+PowerShell or CMD.
 
 ```bash
-# 1. Start the database, the backend and the web client
+# 1. Download the project
+git clone https://github.com/FabioRieker/proyectoIntermodular_DAM2.git
+cd proyectoIntermodular_DAM2
+
+# 2. Start the database, the backend and the web client (the first time takes a few minutes)
 docker compose --profile app up -d --build
 
-# 2. Load the sample data (only the first time)
+# 3. Wait until the backend is ready: it ends when it shows {"status":"UP"}
+until curl -sf http://localhost:4200/api/health; do sleep 2; done
+
+# 4. Load the sample data (only the first time)
 sh api/cargar-datos.sh http://localhost:4200
 ```
 
-Open <http://localhost:4200> and log in with one of the test users.
+Step 4 must end with `{"imported":20}`. Then open <http://localhost:4200> and log in with one of
+these users:
 
-If port 8080 is already in use, choose another one for the backend:
-`BACKEND_PORT=8090 docker compose --profile app up -d --build`
+| Role | Email | Password |
+| :--- | :--- | :--- |
+| ADMIN | `admin@vulnfollowup.local` | `AdminSec2026!` |
+| ANALYST | `analyst@vulnfollowup.local` | `AnalystSec2026!` |
+| VIEWER | `viewer@vulnfollowup.local` | `ViewerSec2026!` |
 
-The scanner works without an API key, but it is faster with one. You can set it in the `NVD_API_KEY`
-environment variable before starting the containers.
+To stop everything: `docker compose --profile app down` (the data is kept).
+
+If something fails:
+
+- **Port 8080 is already in use:** start with another one,
+  `BACKEND_PORT=8090 docker compose --profile app up -d --build`
+- **Step 3 does not end after two minutes:** look at the error with `docker logs vulnfollowup-backend`
+- **`password authentication failed`:** the password in `.env` was changed after the database was
+  created. Delete the database and start again from step 2:
+  `docker compose --profile app down -v` (this erases the data)
+
+The dependency scanner works without an API key, but it is faster with one. You can set it in the
+`NVD_API_KEY` environment variable before starting the containers.
 
 ### Development
 
@@ -56,7 +82,7 @@ docker compose up -d
 cd backend
 ./mvnw spring-boot:run
 
-# Web client, in another terminal -> http://localhost:4200
+# Web client, in another terminal at the root of the repository -> http://localhost:4200
 cd desktop-client
 npm install
 npm start
@@ -78,8 +104,11 @@ stops with *"Found non-empty schema(s) "public" but no schema history table"*.
 
 ### Configuration
 
-All the credentials are read from environment variables. The repository only contains development
-values, never real ones. Copy the template and change the values:
+**This step is optional:** the project works without a `.env` file, with development values. All the
+credentials are read from environment variables and the repository never contains real ones.
+
+To use your own values, copy the template and change them **before starting the database for the
+first time**, because PostgreSQL saves the password when it creates the database:
 
 ```bash
 cp .env.example .env
@@ -94,9 +123,12 @@ set -a; . ../.env; set +a      # inside backend/
 ### HTTPS (SSL)
 
 The API runs over HTTPS with the `ssl` Spring profile and a self-signed certificate created with
-`keytool` (included in the JDK). The certificate is not stored in the repository.
+`keytool` (included in the JDK, so Java 21 is needed). The certificate is not stored in the repository.
+The database must be running.
 
 ```bash
+# At the root of the repository
+docker compose up -d
 cd backend
 
 # 1. Create the certificate (backend/certs/vulnfollowup.p12, valid for 365 days)
@@ -105,7 +137,7 @@ SSL_KEYSTORE_PASSWORD=your_password sh generar-certificado.sh
 # 2. Start the backend with HTTPS -> https://localhost:8443
 SPRING_PROFILES_ACTIVE=ssl SSL_KEYSTORE_PASSWORD=your_password ./mvnw spring-boot:run
 
-# 3. Check it (-k accepts the self-signed certificate)
+# 3. Check it from another terminal (-k accepts the self-signed certificate)
 curl -k https://localhost:8443/api/health
 ```
 
@@ -119,7 +151,7 @@ talks to it through the internal Docker network.
 
 ### Unit and integration tests (JUnit)
 
-The tests use their own empty database, so the sample data you load for the demo does not get in the
+They need Java 21. The tests use their own empty database, so the sample data you load for the demo does not get in the
 way. With the database container running (`docker compose up -d`), create it once:
 
 ```bash
@@ -147,15 +179,14 @@ rejected (no token, wrong role, invalid data).
 4. Run the whole collection in order. Folder 2 loads the sample data from `data/`, so set the
    working directory to the root of the repository.
 
-From the terminal, at the root of the repository (Postman CLI or Newman):
+Or from another terminal, at the root of the repository, with Newman (it only needs Node.js):
 
 ```bash
-postman collection run backend/tests/vulnfollowup.postman_collection.json \
-  -e backend/tests/vulnfollowup.postman_environment.json --working-dir . -k
-
-newman run backend/tests/vulnfollowup.postman_collection.json \
+npx newman run backend/tests/vulnfollowup.postman_collection.json \
   -e backend/tests/vulnfollowup.postman_environment.json --working-dir . -k
 ```
+
+The result must be 41 requests and 49 assertions with 0 failures.
 
 The collection can be run more than once: if the sample data is already loaded, the import requests
 check that the duplicates are rejected.
@@ -185,11 +216,10 @@ check that the duplicates are rejected.
 ├── docs/                # Technical documentation per module
 │   ├── ad/              # Entity-relationship diagram
 │   ├── di/              # Wireframes, style guide (WCAG 2.1 AA) and screenshots
-│   ├── digitalizacion/  # Digital transformation report (DORA)
 │   ├── english/         # Bilingual glossary, executive summary and video script
 │   ├── ipe/             # Meeting minutes, planning and business model
 │   ├── casos-uso/       # Use cases with their flow diagrams
-│   ├── memoria/         # Technology stack and versions for the project report
+│   ├── memoria/         # Project reports (PDF) and technology stack
 │   ├── psp/             # Concurrency, processes, security (SSL/RBAC) and threat model
 │   ├── sge/             # BPMN diagram of ICT provider management
 │   ├── sostenibilidad/  # Before/after measurements and SDGs
