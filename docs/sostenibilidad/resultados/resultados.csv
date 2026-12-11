@@ -1,0 +1,6 @@
+prueba;bytes;ms_medio
+sin_paginar;18825;22.3
+paginado;3950;18.1
+dashboard;192;17.3
+sin_gzip_20;3757;
+con_gzip_20;648;
